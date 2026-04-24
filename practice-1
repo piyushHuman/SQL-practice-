@@ -1,0 +1,401 @@
+Microsoft Windows [Version 10.0.19045.6466]
+(c) Microsoft Corporation. All rights reserved.
+
+C:\Users\TECHVITY>mysql -u root -p
+Enter password: *****************
+Welcome to the MySQL monitor.  Commands end with ; or \g.
+Your MySQL connection id is 8
+Server version: 8.0.45 MySQL Community Server - GPL
+
+Copyright (c) 2000, 2026, Oracle and/or its affiliates.
+
+Oracle is a registered trademark of Oracle Corporation and/or its
+affiliates. Other names may be trademarks of their respective
+owners.
+
+Type 'help;' or '\h' for help. Type '\c' to clear the current input statement.
+
+mysql> SHOW DATABASES;
++--------------------+
+| Database           |
++--------------------+
+| company_db         |
+| information_schema |
+| mysql              |
+| performance_schema |
+| sys                |
++--------------------+
+5 rows in set (0.02 sec)
+
+mysql> USE company_db;
+Database changed
+mysql> SHOW TABLES;
++----------------------+
+| Tables_in_company_db |
++----------------------+
+| employees            |
++----------------------+
+1 row in set (0.02 sec)
+
+mysql> SELECT * FROM employees;
++-------------+----------+---------------+------------+---------+
+| employee_id | emp_name | emp_mail      | department | salary  |
++-------------+----------+---------------+------------+---------+
+|           1 | THEJHON  | THEJHON@MAIL  | HR         | 1000.00 |
+|           2 | THETOM   | THETOM@GMAIL  | OPS        | 2000.56 |
+|           3 | RAM      | RAM@GMAIL     | AD         |  870.45 |
+|           4 | SAM      | SAM@GMAIL     | OPS        |  400.78 |
+|           5 | THERAVI  | THERAVI@GMAIL |            |  900.34 |
+|           6 | ROHIT    | ROHIT@GMAIL   | HR         | 4000.45 |
+|           7 | PAUL     | PAUL@GMAIL    |            | 2345.78 |
+|           8 | AMPERE   | APMERE@GMAIL  | HR         | 3678.90 |
+|           9 | FARADAY  | FARADAY@GMAIL | AD         | 7890.23 |
+|          10 | VOLT     | VOLT@GMAIL    |            | 7089.23 |
+|          11 | MANISH   | MANISH@GMAIL  | HR         | 2000.78 |
+|          12 | SUJEETH  | SUJEETH@GMAIL |            | 3000.00 |
++-------------+----------+---------------+------------+---------+
+12 rows in set (0.03 sec)
+
+mysql> SELECT * FROM employees WHERE emp_name = 'THEJHON';
++-------------+----------+--------------+------------+---------+
+| employee_id | emp_name | emp_mail     | department | salary  |
++-------------+----------+--------------+------------+---------+
+|           1 | THEJHON  | THEJHON@MAIL | HR         | 1000.00 |
++-------------+----------+--------------+------------+---------+
+1 row in set (0.00 sec)
+
+mysql> SELECT * FROM employees WHERE emp_name = 'FARADAY';
++-------------+----------+---------------+------------+---------+
+| employee_id | emp_name | emp_mail      | department | salary  |
++-------------+----------+---------------+------------+---------+
+|           9 | FARADAY  | FARADAY@GMAIL | AD         | 7890.23 |
++-------------+----------+---------------+------------+---------+
+1 row in set (0.00 sec)
+
+mysql> SELECT * FROM employees WHERE salary > 500;
++-------------+----------+---------------+------------+---------+
+| employee_id | emp_name | emp_mail      | department | salary  |
++-------------+----------+---------------+------------+---------+
+|           1 | THEJHON  | THEJHON@MAIL  | HR         | 1000.00 |
+|           2 | THETOM   | THETOM@GMAIL  | OPS        | 2000.56 |
+|           3 | RAM      | RAM@GMAIL     | AD         |  870.45 |
+|           5 | THERAVI  | THERAVI@GMAIL |            |  900.34 |
+|           6 | ROHIT    | ROHIT@GMAIL   | HR         | 4000.45 |
+|           7 | PAUL     | PAUL@GMAIL    |            | 2345.78 |
+|           8 | AMPERE   | APMERE@GMAIL  | HR         | 3678.90 |
+|           9 | FARADAY  | FARADAY@GMAIL | AD         | 7890.23 |
+|          10 | VOLT     | VOLT@GMAIL    |            | 7089.23 |
+|          11 | MANISH   | MANISH@GMAIL  | HR         | 2000.78 |
+|          12 | SUJEETH  | SUJEETH@GMAIL |            | 3000.00 |
++-------------+----------+---------------+------------+---------+
+11 rows in set (0.00 sec)
+
+mysql> SELECT * FROM employees WHERE salary > 1000;
++-------------+----------+---------------+------------+---------+
+| employee_id | emp_name | emp_mail      | department | salary  |
++-------------+----------+---------------+------------+---------+
+|           2 | THETOM   | THETOM@GMAIL  | OPS        | 2000.56 |
+|           6 | ROHIT    | ROHIT@GMAIL   | HR         | 4000.45 |
+|           7 | PAUL     | PAUL@GMAIL    |            | 2345.78 |
+|           8 | AMPERE   | APMERE@GMAIL  | HR         | 3678.90 |
+|           9 | FARADAY  | FARADAY@GMAIL | AD         | 7890.23 |
+|          10 | VOLT     | VOLT@GMAIL    |            | 7089.23 |
+|          11 | MANISH   | MANISH@GMAIL  | HR         | 2000.78 |
+|          12 | SUJEETH  | SUJEETH@GMAIL |            | 3000.00 |
++-------------+----------+---------------+------------+---------+
+8 rows in set (0.00 sec)
+
+mysql> SELECT COUNT(*) FROM employees WHERE salary > 1000;
++----------+
+| COUNT(*) |
++----------+
+|        8 |
++----------+
+1 row in set (0.01 sec)
+
+mysql> SELECT * FROM employees WHERE emp_name IN ('THETOM','AMPERE');
++-------------+----------+--------------+------------+---------+
+| employee_id | emp_name | emp_mail     | department | salary  |
++-------------+----------+--------------+------------+---------+
+|           2 | THETOM   | THETOM@GMAIL | OPS        | 2000.56 |
+|           8 | AMPERE   | APMERE@GMAIL | HR         | 3678.90 |
++-------------+----------+--------------+------------+---------+
+2 rows in set (0.00 sec)
+
+mysql> SELECT * FROM employees;
++-------------+----------+---------------+------------+---------+
+| employee_id | emp_name | emp_mail      | department | salary  |
++-------------+----------+---------------+------------+---------+
+|           1 | THEJHON  | THEJHON@MAIL  | HR         | 1000.00 |
+|           2 | THETOM   | THETOM@GMAIL  | OPS        | 2000.56 |
+|           3 | RAM      | RAM@GMAIL     | AD         |  870.45 |
+|           4 | SAM      | SAM@GMAIL     | OPS        |  400.78 |
+|           5 | THERAVI  | THERAVI@GMAIL |            |  900.34 |
+|           6 | ROHIT    | ROHIT@GMAIL   | HR         | 4000.45 |
+|           7 | PAUL     | PAUL@GMAIL    |            | 2345.78 |
+|           8 | AMPERE   | APMERE@GMAIL  | HR         | 3678.90 |
+|           9 | FARADAY  | FARADAY@GMAIL | AD         | 7890.23 |
+|          10 | VOLT     | VOLT@GMAIL    |            | 7089.23 |
+|          11 | MANISH   | MANISH@GMAIL  | HR         | 2000.78 |
+|          12 | SUJEETH  | SUJEETH@GMAIL |            | 3000.00 |
++-------------+----------+---------------+------------+---------+
+12 rows in set (0.00 sec)
+
+mysql> SELECT FROM employees SET department = 'OPS' WHERE emp_name = 'THERAVI';
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'FROM employees SET department = 'OPS' WHERE emp_name = 'THERAVI'' at line 1
+mysql> UPDATE employees SET department = 'AD' WHERE emp_name='THERAVI';
+Query OK, 1 row affected (0.01 sec)
+Rows matched: 1  Changed: 1  Warnings: 0
+
+mysql> SELECT * FROM employees;
++-------------+----------+---------------+------------+---------+
+| employee_id | emp_name | emp_mail      | department | salary  |
++-------------+----------+---------------+------------+---------+
+|           1 | THEJHON  | THEJHON@MAIL  | HR         | 1000.00 |
+|           2 | THETOM   | THETOM@GMAIL  | OPS        | 2000.56 |
+|           3 | RAM      | RAM@GMAIL     | AD         |  870.45 |
+|           4 | SAM      | SAM@GMAIL     | OPS        |  400.78 |
+|           5 | THERAVI  | THERAVI@GMAIL | AD         |  900.34 |
+|           6 | ROHIT    | ROHIT@GMAIL   | HR         | 4000.45 |
+|           7 | PAUL     | PAUL@GMAIL    |            | 2345.78 |
+|           8 | AMPERE   | APMERE@GMAIL  | HR         | 3678.90 |
+|           9 | FARADAY  | FARADAY@GMAIL | AD         | 7890.23 |
+|          10 | VOLT     | VOLT@GMAIL    |            | 7089.23 |
+|          11 | MANISH   | MANISH@GMAIL  | HR         | 2000.78 |
+|          12 | SUJEETH  | SUJEETH@GMAIL |            | 3000.00 |
++-------------+----------+---------------+------------+---------+
+12 rows in set (0.00 sec)
+
+mysql> UPDATE ^C
+mysql> UPDATE employees SET department = 'OPS' WHERE employee_id IN (1,10);
+Query OK, 2 rows affected (0.02 sec)
+Rows matched: 2  Changed: 2  Warnings: 0
+
+mysql> SELECT * FROM employees;
++-------------+----------+---------------+------------+---------+
+| employee_id | emp_name | emp_mail      | department | salary  |
++-------------+----------+---------------+------------+---------+
+|           1 | THEJHON  | THEJHON@MAIL  | OPS        | 1000.00 |
+|           2 | THETOM   | THETOM@GMAIL  | OPS        | 2000.56 |
+|           3 | RAM      | RAM@GMAIL     | AD         |  870.45 |
+|           4 | SAM      | SAM@GMAIL     | OPS        |  400.78 |
+|           5 | THERAVI  | THERAVI@GMAIL | AD         |  900.34 |
+|           6 | ROHIT    | ROHIT@GMAIL   | HR         | 4000.45 |
+|           7 | PAUL     | PAUL@GMAIL    |            | 2345.78 |
+|           8 | AMPERE   | APMERE@GMAIL  | HR         | 3678.90 |
+|           9 | FARADAY  | FARADAY@GMAIL | AD         | 7890.23 |
+|          10 | VOLT     | VOLT@GMAIL    | OPS        | 7089.23 |
+|          11 | MANISH   | MANISH@GMAIL  | HR         | 2000.78 |
+|          12 | SUJEETH  | SUJEETH@GMAIL |            | 3000.00 |
++-------------+----------+---------------+------------+---------+
+12 rows in set (0.00 sec)
+
+mysql> UPDATE employees SET department IN ('HR','OPS') WHERE employee_id IN (1,10);
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'IN ('HR','OPS') WHERE employee_id IN (1,10)' at line 1
+mysql> UPDATE employees SET department AS ('HR','OPS') WHERE employee_id IN (1,10);
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'AS ('HR','OPS') WHERE employee_id IN (1,10)' at line 1
+mysql> UPDATE employees SET department='HR' WHERE employee_id = 1;
+Query OK, 1 row affected (0.01 sec)
+Rows matched: 1  Changed: 1  Warnings: 0
+
+mysql> SELECT * FROM employees;
++-------------+----------+---------------+------------+---------+
+| employee_id | emp_name | emp_mail      | department | salary  |
++-------------+----------+---------------+------------+---------+
+|           1 | THEJHON  | THEJHON@MAIL  | HR         | 1000.00 |
+|           2 | THETOM   | THETOM@GMAIL  | OPS        | 2000.56 |
+|           3 | RAM      | RAM@GMAIL     | AD         |  870.45 |
+|           4 | SAM      | SAM@GMAIL     | OPS        |  400.78 |
+|           5 | THERAVI  | THERAVI@GMAIL | AD         |  900.34 |
+|           6 | ROHIT    | ROHIT@GMAIL   | HR         | 4000.45 |
+|           7 | PAUL     | PAUL@GMAIL    |            | 2345.78 |
+|           8 | AMPERE   | APMERE@GMAIL  | HR         | 3678.90 |
+|           9 | FARADAY  | FARADAY@GMAIL | AD         | 7890.23 |
+|          10 | VOLT     | VOLT@GMAIL    | OPS        | 7089.23 |
+|          11 | MANISH   | MANISH@GMAIL  | HR         | 2000.78 |
+|          12 | SUJEETH  | SUJEETH@GMAIL |            | 3000.00 |
++-------------+----------+---------------+------------+---------+
+12 rows in set (0.00 sec)
+
+mysql> UPDATE employees SET emp_mail = CONCAT(emp_mail,'.COM') WHERE emp_mail NOT LIKE '%.COM';
+Query OK, 12 rows affected (0.01 sec)
+Rows matched: 12  Changed: 12  Warnings: 0
+
+mysql> SELECT * FROM employees;
++-------------+----------+-------------------+------------+---------+
+| employee_id | emp_name | emp_mail          | department | salary  |
++-------------+----------+-------------------+------------+---------+
+|           1 | THEJHON  | THEJHON@MAIL.COM  | HR         | 1000.00 |
+|           2 | THETOM   | THETOM@GMAIL.COM  | OPS        | 2000.56 |
+|           3 | RAM      | RAM@GMAIL.COM     | AD         |  870.45 |
+|           4 | SAM      | SAM@GMAIL.COM     | OPS        |  400.78 |
+|           5 | THERAVI  | THERAVI@GMAIL.COM | AD         |  900.34 |
+|           6 | ROHIT    | ROHIT@GMAIL.COM   | HR         | 4000.45 |
+|           7 | PAUL     | PAUL@GMAIL.COM    |            | 2345.78 |
+|           8 | AMPERE   | APMERE@GMAIL.COM  | HR         | 3678.90 |
+|           9 | FARADAY  | FARADAY@GMAIL.COM | AD         | 7890.23 |
+|          10 | VOLT     | VOLT@GMAIL.COM    | OPS        | 7089.23 |
+|          11 | MANISH   | MANISH@GMAIL.COM  | HR         | 2000.78 |
+|          12 | SUJEETH  | SUJEETH@GMAIL.COM |            | 3000.00 |
++-------------+----------+-------------------+------------+---------+
+12 rows in set (0.00 sec)
+
+mysql> UPDATE employees SET emp_name = CONCAT('Mr.',emp_name) WHERE emp_name NOT LIKE 'MR.%';
+Query OK, 12 rows affected (0.01 sec)
+Rows matched: 12  Changed: 12  Warnings: 0
+
+mysql> SELECT * FROM employees;
++-------------+------------+-------------------+------------+---------+
+| employee_id | emp_name   | emp_mail          | department | salary  |
++-------------+------------+-------------------+------------+---------+
+|           1 | Mr.THEJHON | THEJHON@MAIL.COM  | HR         | 1000.00 |
+|           2 | Mr.THETOM  | THETOM@GMAIL.COM  | OPS        | 2000.56 |
+|           3 | Mr.RAM     | RAM@GMAIL.COM     | AD         |  870.45 |
+|           4 | Mr.SAM     | SAM@GMAIL.COM     | OPS        |  400.78 |
+|           5 | Mr.THERAVI | THERAVI@GMAIL.COM | AD         |  900.34 |
+|           6 | Mr.ROHIT   | ROHIT@GMAIL.COM   | HR         | 4000.45 |
+|           7 | Mr.PAUL    | PAUL@GMAIL.COM    |            | 2345.78 |
+|           8 | Mr.AMPERE  | APMERE@GMAIL.COM  | HR         | 3678.90 |
+|           9 | Mr.FARADAY | FARADAY@GMAIL.COM | AD         | 7890.23 |
+|          10 | Mr.VOLT    | VOLT@GMAIL.COM    | OPS        | 7089.23 |
+|          11 | Mr.MANISH  | MANISH@GMAIL.COM  | HR         | 2000.78 |
+|          12 | Mr.SUJEETH | SUJEETH@GMAIL.COM |            | 3000.00 |
++-------------+------------+-------------------+------------+---------+
+12 rows in set (0.00 sec)
+
+mysql> DELETE FROM employees WHERE employee_id = 10;
+Query OK, 1 row affected (0.02 sec)
+
+mysql> SELECT * FROM employees;
++-------------+------------+-------------------+------------+---------+
+| employee_id | emp_name   | emp_mail          | department | salary  |
++-------------+------------+-------------------+------------+---------+
+|           1 | Mr.THEJHON | THEJHON@MAIL.COM  | HR         | 1000.00 |
+|           2 | Mr.THETOM  | THETOM@GMAIL.COM  | OPS        | 2000.56 |
+|           3 | Mr.RAM     | RAM@GMAIL.COM     | AD         |  870.45 |
+|           4 | Mr.SAM     | SAM@GMAIL.COM     | OPS        |  400.78 |
+|           5 | Mr.THERAVI | THERAVI@GMAIL.COM | AD         |  900.34 |
+|           6 | Mr.ROHIT   | ROHIT@GMAIL.COM   | HR         | 4000.45 |
+|           7 | Mr.PAUL    | PAUL@GMAIL.COM    |            | 2345.78 |
+|           8 | Mr.AMPERE  | APMERE@GMAIL.COM  | HR         | 3678.90 |
+|           9 | Mr.FARADAY | FARADAY@GMAIL.COM | AD         | 7890.23 |
+|          11 | Mr.MANISH  | MANISH@GMAIL.COM  | HR         | 2000.78 |
+|          12 | Mr.SUJEETH | SUJEETH@GMAIL.COM |            | 3000.00 |
++-------------+------------+-------------------+------------+---------+
+11 rows in set (0.00 sec)
+
+mysql> ALTER TABLE employees DROP COLUMN department;
+Query OK, 0 rows affected (0.09 sec)
+Records: 0  Duplicates: 0  Warnings: 0
+
+mysql> SELECT * FROM employees;
++-------------+------------+-------------------+---------+
+| employee_id | emp_name   | emp_mail          | salary  |
++-------------+------------+-------------------+---------+
+|           1 | Mr.THEJHON | THEJHON@MAIL.COM  | 1000.00 |
+|           2 | Mr.THETOM  | THETOM@GMAIL.COM  | 2000.56 |
+|           3 | Mr.RAM     | RAM@GMAIL.COM     |  870.45 |
+|           4 | Mr.SAM     | SAM@GMAIL.COM     |  400.78 |
+|           5 | Mr.THERAVI | THERAVI@GMAIL.COM |  900.34 |
+|           6 | Mr.ROHIT   | ROHIT@GMAIL.COM   | 4000.45 |
+|           7 | Mr.PAUL    | PAUL@GMAIL.COM    | 2345.78 |
+|           8 | Mr.AMPERE  | APMERE@GMAIL.COM  | 3678.90 |
+|           9 | Mr.FARADAY | FARADAY@GMAIL.COM | 7890.23 |
+|          11 | Mr.MANISH  | MANISH@GMAIL.COM  | 2000.78 |
+|          12 | Mr.SUJEETH | SUJEETH@GMAIL.COM | 3000.00 |
++-------------+------------+-------------------+---------+
+11 rows in set (0.00 sec)
+
+mysql> ALTER TABLE employees ADD emp_department VARCHAR(100);
+Query OK, 0 rows affected (0.04 sec)
+Records: 0  Duplicates: 0  Warnings: 0
+
+mysql> SELECT * FROM employees;
++-------------+------------+-------------------+---------+----------------+
+| employee_id | emp_name   | emp_mail          | salary  | emp_department |
++-------------+------------+-------------------+---------+----------------+
+|           1 | Mr.THEJHON | THEJHON@MAIL.COM  | 1000.00 | NULL           |
+|           2 | Mr.THETOM  | THETOM@GMAIL.COM  | 2000.56 | NULL           |
+|           3 | Mr.RAM     | RAM@GMAIL.COM     |  870.45 | NULL           |
+|           4 | Mr.SAM     | SAM@GMAIL.COM     |  400.78 | NULL           |
+|           5 | Mr.THERAVI | THERAVI@GMAIL.COM |  900.34 | NULL           |
+|           6 | Mr.ROHIT   | ROHIT@GMAIL.COM   | 4000.45 | NULL           |
+|           7 | Mr.PAUL    | PAUL@GMAIL.COM    | 2345.78 | NULL           |
+|           8 | Mr.AMPERE  | APMERE@GMAIL.COM  | 3678.90 | NULL           |
+|           9 | Mr.FARADAY | FARADAY@GMAIL.COM | 7890.23 | NULL           |
+|          11 | Mr.MANISH  | MANISH@GMAIL.COM  | 2000.78 | NULL           |
+|          12 | Mr.SUJEETH | SUJEETH@GMAIL.COM | 3000.00 | NULL           |
++-------------+------------+-------------------+---------+----------------+
+11 rows in set (0.00 sec)
+
+mysql> INSERT INTO employees (emp_name,emp_mail,salary,emp_department) VALUES('Mr.PRAKASH','',2300.67,'');
+Query OK, 1 row affected (0.01 sec)
+
+mysql> SELECT * FROM employees;
++-------------+------------+-------------------+---------+----------------+
+| employee_id | emp_name   | emp_mail          | salary  | emp_department |
++-------------+------------+-------------------+---------+----------------+
+|           1 | Mr.THEJHON | THEJHON@MAIL.COM  | 1000.00 | NULL           |
+|           2 | Mr.THETOM  | THETOM@GMAIL.COM  | 2000.56 | NULL           |
+|           3 | Mr.RAM     | RAM@GMAIL.COM     |  870.45 | NULL           |
+|           4 | Mr.SAM     | SAM@GMAIL.COM     |  400.78 | NULL           |
+|           5 | Mr.THERAVI | THERAVI@GMAIL.COM |  900.34 | NULL           |
+|           6 | Mr.ROHIT   | ROHIT@GMAIL.COM   | 4000.45 | NULL           |
+|           7 | Mr.PAUL    | PAUL@GMAIL.COM    | 2345.78 | NULL           |
+|           8 | Mr.AMPERE  | APMERE@GMAIL.COM  | 3678.90 | NULL           |
+|           9 | Mr.FARADAY | FARADAY@GMAIL.COM | 7890.23 | NULL           |
+|          11 | Mr.MANISH  | MANISH@GMAIL.COM  | 2000.78 | NULL           |
+|          12 | Mr.SUJEETH | SUJEETH@GMAIL.COM | 3000.00 | NULL           |
+|          13 | Mr.PRAKASH |                   | 2300.67 |                |
++-------------+------------+-------------------+---------+----------------+
+12 rows in set (0.00 sec)
+
+mysql> UPDATE employees SET emp_mail='PRAKASH@GMAIL' emp_department='HR' WHERE employee_id=13;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'emp_department='HR' WHERE employee_id=13' at line 1
+mysql> UPDATE employees SET emp_mail='PRAKASH@GMAIL' WHERE employee_id=13;
+Query OK, 1 row affected (0.01 sec)
+Rows matched: 1  Changed: 1  Warnings: 0
+
+mysql> SELECT * FROM employees;
++-------------+------------+-------------------+---------+----------------+
+| employee_id | emp_name   | emp_mail          | salary  | emp_department |
++-------------+------------+-------------------+---------+----------------+
+|           1 | Mr.THEJHON | THEJHON@MAIL.COM  | 1000.00 | NULL           |
+|           2 | Mr.THETOM  | THETOM@GMAIL.COM  | 2000.56 | NULL           |
+|           3 | Mr.RAM     | RAM@GMAIL.COM     |  870.45 | NULL           |
+|           4 | Mr.SAM     | SAM@GMAIL.COM     |  400.78 | NULL           |
+|           5 | Mr.THERAVI | THERAVI@GMAIL.COM |  900.34 | NULL           |
+|           6 | Mr.ROHIT   | ROHIT@GMAIL.COM   | 4000.45 | NULL           |
+|           7 | Mr.PAUL    | PAUL@GMAIL.COM    | 2345.78 | NULL           |
+|           8 | Mr.AMPERE  | APMERE@GMAIL.COM  | 3678.90 | NULL           |
+|           9 | Mr.FARADAY | FARADAY@GMAIL.COM | 7890.23 | NULL           |
+|          11 | Mr.MANISH  | MANISH@GMAIL.COM  | 2000.78 | NULL           |
+|          12 | Mr.SUJEETH | SUJEETH@GMAIL.COM | 3000.00 | NULL           |
+|          13 | Mr.PRAKASH | PRAKASH@GMAIL     | 2300.67 |                |
++-------------+------------+-------------------+---------+----------------+
+12 rows in set (0.00 sec)
+
+mysql> UPDATE employees SET emp_department = 'HR' WHERE employee_id=13;
+Query OK, 1 row affected (0.01 sec)
+Rows matched: 1  Changed: 1  Warnings: 0
+
+mysql> SELECT * FROM employees;
++-------------+------------+-------------------+---------+----------------+
+| employee_id | emp_name   | emp_mail          | salary  | emp_department |
++-------------+------------+-------------------+---------+----------------+
+|           1 | Mr.THEJHON | THEJHON@MAIL.COM  | 1000.00 | NULL           |
+|           2 | Mr.THETOM  | THETOM@GMAIL.COM  | 2000.56 | NULL           |
+|           3 | Mr.RAM     | RAM@GMAIL.COM     |  870.45 | NULL           |
+|           4 | Mr.SAM     | SAM@GMAIL.COM     |  400.78 | NULL           |
+|           5 | Mr.THERAVI | THERAVI@GMAIL.COM |  900.34 | NULL           |
+|           6 | Mr.ROHIT   | ROHIT@GMAIL.COM   | 4000.45 | NULL           |
+|           7 | Mr.PAUL    | PAUL@GMAIL.COM    | 2345.78 | NULL           |
+|           8 | Mr.AMPERE  | APMERE@GMAIL.COM  | 3678.90 | NULL           |
+|           9 | Mr.FARADAY | FARADAY@GMAIL.COM | 7890.23 | NULL           |
+|          11 | Mr.MANISH  | MANISH@GMAIL.COM  | 2000.78 | NULL           |
+|          12 | Mr.SUJEETH | SUJEETH@GMAIL.COM | 3000.00 | NULL           |
+|          13 | Mr.PRAKASH | PRAKASH@GMAIL     | 2300.67 | HR             |
++-------------+------------+-------------------+---------+----------------+
+12 rows in set (0.00 sec)
+
+mysql>
