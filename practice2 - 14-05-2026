@@ -1,0 +1,1765 @@
+Microsoft Windows [Version 10.0.19045.6466]
+(c) Microsoft Corporation. All rights reserved.
+
+C:\Users\TECHVITY>mysql -u root -p
+Enter password: *****************
+Welcome to the MySQL monitor.  Commands end with ; or \g.
+Your MySQL connection id is 8
+Server version: 8.0.45 MySQL Community Server - GPL
+
+Copyright (c) 2000, 2026, Oracle and/or its affiliates.
+
+Oracle is a registered trademark of Oracle Corporation and/or its
+affiliates. Other names may be trademarks of their respective
+owners.
+
+Type 'help;' or '\h' for help. Type '\c' to clear the current input statement.
+
+mysql> show databases;
++--------------------+
+| Database           |
++--------------------+
+| company_db         |
+| information_schema |
+| mysql              |
+| performance_schema |
+| sys                |
++--------------------+
+5 rows in set (0.01 sec)
+
+mysql> USE company_db;
+Database changed
+mysql> SHOW TABLES;
++----------------------+
+| Tables_in_company_db |
++----------------------+
+| company_db2          |
+| employees            |
+| student_db           |
++----------------------+
+3 rows in set (0.02 sec)
+
+mysql> SELECT * FROM company_db2;
++--------+-----------+------+-------------+---------+
+| emp_id | emp_name  | age  | salary      | dept_id |
++--------+-----------+------+-------------+---------+
+|      1 | Rahul     |   25 | 40000.23400 |       2 |
+|      2 | Sneha     |   30 | 55000.78900 |       3 |
+|      3 | Arjun     |   28 | 60000.56600 |       3 |
+|      4 | Meena     |   35 | 75000.37800 |       2 |
+|      5 | Kiran     |   26 | 45000.89000 |       4 |
+|      6 | Anjali    |   29 | 50000.89000 |       2 |
+|      7 | Vikram    |   32 | 80000.78400 |       3 |
+|      8 | Priya     |   27 | 47000.00000 |       1 |
+|      9 | Rohit     |   31 | 62000.00000 |       2 |
+|     10 | Neha      |   24 | 39000.00000 |       4 |
+|     11 | Amit      |   36 | 85000.00000 |       3 |
+|     12 | Divya     |   29 | 52000.00000 |       2 |
+|     13 | Suresh    |   40 | 95000.00000 |       3 |
+|     14 | Pooja     |   26 | 43000.00000 |       1 |
+|     15 | Nikhil    |   33 | 68000.00000 |       2 |
+|     16 | Kavya     |   28 | 51000.00000 |       4 |
+|     17 | Manoj     |   37 | 78000.00000 |       3 |
+|     18 | Deepika   |   25 | 41000.00000 |       1 |
+|     19 | Varun     |   30 | 59000.00000 |       2 |
+|     20 | Lakshmi   |   34 | 72000.00000 |       4 |
+|     21 | Tarun     |   27 | 46000.00000 |       1 |
+|     22 | Harsha    |   32 | 64000.00000 |       2 |
+|     23 | Rahul     |   25 | 40000.00000 |       2 |
+|     24 | Sneha     |   30 | 55000.00000 |       1 |
+|     25 | Arjun     |   28 | 60000.00000 |       2 |
+|     26 | Meena     |   35 | 75000.00000 |       3 |
+|     27 | Kiran     |   26 | 45000.00000 |       4 |
+|     28 | Anjali    |   29 | 50000.00000 |       2 |
+|     29 | Vikram    |   32 | 80000.00000 |       3 |
+|     30 | Priya     |   27 | 47000.00000 |       1 |
+|     31 | Rohit     |   31 | 62000.00000 |       2 |
+|     32 | Neha      |   24 | 39000.00000 |       4 |
+|     33 | Amit      |   36 | 85000.00000 |       3 |
+|     34 | Divya     |   29 | 52000.00000 |       2 |
+|     35 | Suresh    |   40 | 95000.00000 |       3 |
+|     36 | Pooja     |   26 | 43000.00000 |       1 |
+|     37 | Nikhil    |   33 | 68000.00000 |       2 |
+|     38 | Kavya     |   28 | 51000.00000 |       4 |
+|     39 | Manoj     |   37 | 78000.00000 |       3 |
+|     40 | Deepika   |   25 | 41000.00000 |       1 |
+|     41 | Varun     |   30 | 59000.00000 |       2 |
+|     42 | Lakshmi   |   34 | 72000.00000 |       4 |
+|     43 | Tarun     |   27 | 46000.00000 |       1 |
+|     44 | Harsha    |   32 | 64000.00000 |       2 |
+|     45 | Ajay      |   29 | 53000.00000 |       3 |
+|     46 | Bhavana   |   26 | 44000.00000 |       4 |
+|     47 | Chandu    |   31 | 61000.00000 |       2 |
+|     48 | Dinesh    |   38 | 82000.00000 |       3 |
+|     49 | Esha      |   24 | 37000.00000 |       1 |
+|     50 | Farhan    |   35 | 76000.00000 |       2 |
+|     51 | Gopal     |   28 | 50000.00000 |       4 |
+|     52 | Hema      |   30 | 58000.00000 |       1 |
+|     53 | Ishaan    |   27 | 47000.00000 |       2 |
+|     54 | Jyothi    |   33 | 69000.00000 |       3 |
+|     55 | Karthik   |   29 | 54000.00000 |       2 |
+|     56 | Lavanya   |   25 | 42000.00000 |       4 |
+|     57 | Mohan     |   36 | 87000.00000 |       3 |
+|     58 | Nandini   |   28 | 49000.00000 |       1 |
+|     59 | Omkar     |   31 | 63000.00000 |       2 |
+|     60 | Pavan     |   34 | 71000.00000 |       3 |
+|     61 | Qadir     |   27 | 46000.00000 |       4 |
+|     62 | Ramesh    |   39 | 91000.00000 |       3 |
+|     63 | Sanjana   |   26 | 45000.00000 |       1 |
+|     64 | Teja      |   30 | 60000.00000 |       2 |
+|     65 | Usha      |   29 | 52000.00000 |       4 |
+|     66 | Venu      |   35 | 78000.00000 |       3 |
+|     67 | Wasim     |   28 | 51000.00000 |       2 |
+|     68 | Xavier    |   32 | 66000.00000 |       3 |
+|     69 | Yamini    |   24 | 40000.00000 |       1 |
+|     70 | Zubin     |   33 | 70000.00000 |       2 |
+|     71 | Abhi      |   27 | 48000.00000 |       4 |
+|     72 | Bharath   |   31 | 62000.00000 |       2 |
+|     73 | Charan    |   29 | 56000.00000 |       3 |
+|     74 | Devi      |   26 | 43000.00000 |       1 |
+|     75 | Eswar     |   37 | 84000.00000 |       3 |
+|     76 | Fathima   |   28 | 50000.00000 |       4 |
+|     77 | Ganesh    |   30 | 59000.00000 |       2 |
+|     78 | Hari      |   34 | 73000.00000 |       3 |
+|     79 | Indu      |   25 | 41000.00000 |       1 |
+|     80 | Jagan     |   32 | 65000.00000 |       2 |
+|     81 | Keerthi   |   27 | 47000.00000 |       4 |
+|     82 | Lokesh    |   36 | 88000.00000 |       3 |
+|     83 | Madhu     |   29 | 53000.00000 |       2 |
+|     84 | Naveen    |   31 | 61000.00000 |       2 |
+|     85 | Oviya     |   24 | 39000.00000 |       1 |
+|     86 | Prakash   |   38 | 92000.00000 |       3 |
+|     87 | Queen     |   26 | 45000.00000 |       4 |
+|     88 | Raghu     |   30 | 58000.00000 |       2 |
+|     89 | Shalini   |   28 | 51000.00000 |       1 |
+|     90 | Tanmay    |   35 | 77000.00000 |       3 |
+|     91 | Uday      |   27 | 46000.00000 |       4 |
+|     92 | Vaishnavi |   33 | 69000.00000 |       2 |
+|     93 | Waseem    |   29 | 55000.00000 |       2 |
+|     94 | Xena      |   25 | 42000.00000 |       1 |
+|     95 | Yash      |   34 | 74000.00000 |       3 |
+|     96 | Zara      |   28 | 50000.00000 |       4 |
+|     97 | Akhil     |   31 | 63000.00000 |       2 |
+|     98 | Bindu     |   26 | 44000.00000 |       1 |
+|     99 | Chetan    |   37 | 86000.00000 |       3 |
+|    100 | Dhruv     |   29 | 54000.00000 |       2 |
+|    101 | Eileen    |   24 | 38000.00000 |       4 |
+|    102 | Faizal    |   32 | 67000.00000 |       2 |
+|    103 | Gowri     |   27 | 47000.00000 |       1 |
+|    104 | Hemant    |   36 | 89000.00000 |       3 |
+|    105 | Irene     |   30 | 60000.00000 |       4 |
+|    106 | Joseph    |   28 | 52000.00000 |       2 |
+|    107 | Kishore   |   35 | 76000.00000 |       3 |
+|    108 | Latha     |   25 | 41000.00000 |       1 |
+|    109 | Mithun    |   33 | 68000.00000 |       2 |
+|    110 | Niharika  |   29 | 55000.00000 |       4 |
+|    111 | Pranav    |   31 | 62000.00000 |       2 |
+|    112 | Ritika    |   26 | 43000.00000 |       1 |
+|    113 | Sathish   |   38 | 93000.00000 |       3 |
+|    114 | Trisha    |   27 | 48000.00000 |       4 |
+|    115 | Umesh     |   34 | 72000.00000 |       3 |
+|    116 | Vishal    |   30 | 59000.00000 |       2 |
+|    117 | William   |   28 | 51000.00000 |       2 |
+|    118 | Yogesh    |   32 | 66000.00000 |       3 |
+|    119 | Zeenat    |   24 | 40000.00000 |       1 |
+|    120 | Aarav     |   29 | 56000.00000 |       2 |
+|    121 | Bhavya    |   27 | 47000.00000 |       4 |
+|    122 | Cyril     |   35 | 78000.00000 |       3 |
+|    123 | Dharani   |   26 | 44000.00000 |       1 |
+|    124 | Eshwar    |   31 | 61000.00000 |       2 |
+|    125 | Fiona     |   28 | 50000.00000 |       4 |
++--------+-----------+------+-------------+---------+
+125 rows in set (0.03 sec)
+
+mysql> SELECT * FROM company_db2 LIMIT 20;
++--------+----------+------+-------------+---------+
+| emp_id | emp_name | age  | salary      | dept_id |
++--------+----------+------+-------------+---------+
+|      1 | Rahul    |   25 | 40000.23400 |       2 |
+|      2 | Sneha    |   30 | 55000.78900 |       3 |
+|      3 | Arjun    |   28 | 60000.56600 |       3 |
+|      4 | Meena    |   35 | 75000.37800 |       2 |
+|      5 | Kiran    |   26 | 45000.89000 |       4 |
+|      6 | Anjali   |   29 | 50000.89000 |       2 |
+|      7 | Vikram   |   32 | 80000.78400 |       3 |
+|      8 | Priya    |   27 | 47000.00000 |       1 |
+|      9 | Rohit    |   31 | 62000.00000 |       2 |
+|     10 | Neha     |   24 | 39000.00000 |       4 |
+|     11 | Amit     |   36 | 85000.00000 |       3 |
+|     12 | Divya    |   29 | 52000.00000 |       2 |
+|     13 | Suresh   |   40 | 95000.00000 |       3 |
+|     14 | Pooja    |   26 | 43000.00000 |       1 |
+|     15 | Nikhil   |   33 | 68000.00000 |       2 |
+|     16 | Kavya    |   28 | 51000.00000 |       4 |
+|     17 | Manoj    |   37 | 78000.00000 |       3 |
+|     18 | Deepika  |   25 | 41000.00000 |       1 |
+|     19 | Varun    |   30 | 59000.00000 |       2 |
+|     20 | Lakshmi  |   34 | 72000.00000 |       4 |
++--------+----------+------+-------------+---------+
+20 rows in set (0.00 sec)
+
+mysql> UPDATE FROM company_db2 SET emp_name = CONTACT('MR.' , emp_name) WHERE ^C
+mysql> ;
+ERROR:
+No query specified
+
+mysql>
+mysql>
+mysql> UPDATE FROM company_db2 SET emp_name = CONTACT('MR.' , emp_name) WHERE emp_name NOT LIKE 'MR.%' ;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'FROM company_db2 SET emp_name = CONTACT('MR.' , emp_name) WHERE emp_name NOT LIK' at line 1
+mysql>
+mysql>
+mysql>
+mysql>
+mysql> UPDATE FROM company_db2 SET emp_name= CONCAT('MR.' , emp_name) WHERE emp_name NOT LIKE 'MR.%' ;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'FROM company_db2 SET emp_name= CONCAT('MR.' , emp_name) WHERE emp_name NOT LIKE ' at line 1
+mysql>
+mysql>
+mysql>
+mysql> UPDATE company_db2 SET emp_name=CONCAT('MR.',emp_name) WHERE emp_name NOT LIKE 'MR.%' ;
+Query OK, 125 rows affected (0.02 sec)
+Rows matched: 125  Changed: 125  Warnings: 0
+
+mysql> SELECT * FROM company_db2;
++--------+--------------+------+-------------+---------+
+| emp_id | emp_name     | age  | salary      | dept_id |
++--------+--------------+------+-------------+---------+
+|      1 | MR.Rahul     |   25 | 40000.23400 |       2 |
+|      2 | MR.Sneha     |   30 | 55000.78900 |       3 |
+|      3 | MR.Arjun     |   28 | 60000.56600 |       3 |
+|      4 | MR.Meena     |   35 | 75000.37800 |       2 |
+|      5 | MR.Kiran     |   26 | 45000.89000 |       4 |
+|      6 | MR.Anjali    |   29 | 50000.89000 |       2 |
+|      7 | MR.Vikram    |   32 | 80000.78400 |       3 |
+|      8 | MR.Priya     |   27 | 47000.00000 |       1 |
+|      9 | MR.Rohit     |   31 | 62000.00000 |       2 |
+|     10 | MR.Neha      |   24 | 39000.00000 |       4 |
+|     11 | MR.Amit      |   36 | 85000.00000 |       3 |
+|     12 | MR.Divya     |   29 | 52000.00000 |       2 |
+|     13 | MR.Suresh    |   40 | 95000.00000 |       3 |
+|     14 | MR.Pooja     |   26 | 43000.00000 |       1 |
+|     15 | MR.Nikhil    |   33 | 68000.00000 |       2 |
+|     16 | MR.Kavya     |   28 | 51000.00000 |       4 |
+|     17 | MR.Manoj     |   37 | 78000.00000 |       3 |
+|     18 | MR.Deepika   |   25 | 41000.00000 |       1 |
+|     19 | MR.Varun     |   30 | 59000.00000 |       2 |
+|     20 | MR.Lakshmi   |   34 | 72000.00000 |       4 |
+|     21 | MR.Tarun     |   27 | 46000.00000 |       1 |
+|     22 | MR.Harsha    |   32 | 64000.00000 |       2 |
+|     23 | MR.Rahul     |   25 | 40000.00000 |       2 |
+|     24 | MR.Sneha     |   30 | 55000.00000 |       1 |
+|     25 | MR.Arjun     |   28 | 60000.00000 |       2 |
+|     26 | MR.Meena     |   35 | 75000.00000 |       3 |
+|     27 | MR.Kiran     |   26 | 45000.00000 |       4 |
+|     28 | MR.Anjali    |   29 | 50000.00000 |       2 |
+|     29 | MR.Vikram    |   32 | 80000.00000 |       3 |
+|     30 | MR.Priya     |   27 | 47000.00000 |       1 |
+|     31 | MR.Rohit     |   31 | 62000.00000 |       2 |
+|     32 | MR.Neha      |   24 | 39000.00000 |       4 |
+|     33 | MR.Amit      |   36 | 85000.00000 |       3 |
+|     34 | MR.Divya     |   29 | 52000.00000 |       2 |
+|     35 | MR.Suresh    |   40 | 95000.00000 |       3 |
+|     36 | MR.Pooja     |   26 | 43000.00000 |       1 |
+|     37 | MR.Nikhil    |   33 | 68000.00000 |       2 |
+|     38 | MR.Kavya     |   28 | 51000.00000 |       4 |
+|     39 | MR.Manoj     |   37 | 78000.00000 |       3 |
+|     40 | MR.Deepika   |   25 | 41000.00000 |       1 |
+|     41 | MR.Varun     |   30 | 59000.00000 |       2 |
+|     42 | MR.Lakshmi   |   34 | 72000.00000 |       4 |
+|     43 | MR.Tarun     |   27 | 46000.00000 |       1 |
+|     44 | MR.Harsha    |   32 | 64000.00000 |       2 |
+|     45 | MR.Ajay      |   29 | 53000.00000 |       3 |
+|     46 | MR.Bhavana   |   26 | 44000.00000 |       4 |
+|     47 | MR.Chandu    |   31 | 61000.00000 |       2 |
+|     48 | MR.Dinesh    |   38 | 82000.00000 |       3 |
+|     49 | MR.Esha      |   24 | 37000.00000 |       1 |
+|     50 | MR.Farhan    |   35 | 76000.00000 |       2 |
+|     51 | MR.Gopal     |   28 | 50000.00000 |       4 |
+|     52 | MR.Hema      |   30 | 58000.00000 |       1 |
+|     53 | MR.Ishaan    |   27 | 47000.00000 |       2 |
+|     54 | MR.Jyothi    |   33 | 69000.00000 |       3 |
+|     55 | MR.Karthik   |   29 | 54000.00000 |       2 |
+|     56 | MR.Lavanya   |   25 | 42000.00000 |       4 |
+|     57 | MR.Mohan     |   36 | 87000.00000 |       3 |
+|     58 | MR.Nandini   |   28 | 49000.00000 |       1 |
+|     59 | MR.Omkar     |   31 | 63000.00000 |       2 |
+|     60 | MR.Pavan     |   34 | 71000.00000 |       3 |
+|     61 | MR.Qadir     |   27 | 46000.00000 |       4 |
+|     62 | MR.Ramesh    |   39 | 91000.00000 |       3 |
+|     63 | MR.Sanjana   |   26 | 45000.00000 |       1 |
+|     64 | MR.Teja      |   30 | 60000.00000 |       2 |
+|     65 | MR.Usha      |   29 | 52000.00000 |       4 |
+|     66 | MR.Venu      |   35 | 78000.00000 |       3 |
+|     67 | MR.Wasim     |   28 | 51000.00000 |       2 |
+|     68 | MR.Xavier    |   32 | 66000.00000 |       3 |
+|     69 | MR.Yamini    |   24 | 40000.00000 |       1 |
+|     70 | MR.Zubin     |   33 | 70000.00000 |       2 |
+|     71 | MR.Abhi      |   27 | 48000.00000 |       4 |
+|     72 | MR.Bharath   |   31 | 62000.00000 |       2 |
+|     73 | MR.Charan    |   29 | 56000.00000 |       3 |
+|     74 | MR.Devi      |   26 | 43000.00000 |       1 |
+|     75 | MR.Eswar     |   37 | 84000.00000 |       3 |
+|     76 | MR.Fathima   |   28 | 50000.00000 |       4 |
+|     77 | MR.Ganesh    |   30 | 59000.00000 |       2 |
+|     78 | MR.Hari      |   34 | 73000.00000 |       3 |
+|     79 | MR.Indu      |   25 | 41000.00000 |       1 |
+|     80 | MR.Jagan     |   32 | 65000.00000 |       2 |
+|     81 | MR.Keerthi   |   27 | 47000.00000 |       4 |
+|     82 | MR.Lokesh    |   36 | 88000.00000 |       3 |
+|     83 | MR.Madhu     |   29 | 53000.00000 |       2 |
+|     84 | MR.Naveen    |   31 | 61000.00000 |       2 |
+|     85 | MR.Oviya     |   24 | 39000.00000 |       1 |
+|     86 | MR.Prakash   |   38 | 92000.00000 |       3 |
+|     87 | MR.Queen     |   26 | 45000.00000 |       4 |
+|     88 | MR.Raghu     |   30 | 58000.00000 |       2 |
+|     89 | MR.Shalini   |   28 | 51000.00000 |       1 |
+|     90 | MR.Tanmay    |   35 | 77000.00000 |       3 |
+|     91 | MR.Uday      |   27 | 46000.00000 |       4 |
+|     92 | MR.Vaishnavi |   33 | 69000.00000 |       2 |
+|     93 | MR.Waseem    |   29 | 55000.00000 |       2 |
+|     94 | MR.Xena      |   25 | 42000.00000 |       1 |
+|     95 | MR.Yash      |   34 | 74000.00000 |       3 |
+|     96 | MR.Zara      |   28 | 50000.00000 |       4 |
+|     97 | MR.Akhil     |   31 | 63000.00000 |       2 |
+|     98 | MR.Bindu     |   26 | 44000.00000 |       1 |
+|     99 | MR.Chetan    |   37 | 86000.00000 |       3 |
+|    100 | MR.Dhruv     |   29 | 54000.00000 |       2 |
+|    101 | MR.Eileen    |   24 | 38000.00000 |       4 |
+|    102 | MR.Faizal    |   32 | 67000.00000 |       2 |
+|    103 | MR.Gowri     |   27 | 47000.00000 |       1 |
+|    104 | MR.Hemant    |   36 | 89000.00000 |       3 |
+|    105 | MR.Irene     |   30 | 60000.00000 |       4 |
+|    106 | MR.Joseph    |   28 | 52000.00000 |       2 |
+|    107 | MR.Kishore   |   35 | 76000.00000 |       3 |
+|    108 | MR.Latha     |   25 | 41000.00000 |       1 |
+|    109 | MR.Mithun    |   33 | 68000.00000 |       2 |
+|    110 | MR.Niharika  |   29 | 55000.00000 |       4 |
+|    111 | MR.Pranav    |   31 | 62000.00000 |       2 |
+|    112 | MR.Ritika    |   26 | 43000.00000 |       1 |
+|    113 | MR.Sathish   |   38 | 93000.00000 |       3 |
+|    114 | MR.Trisha    |   27 | 48000.00000 |       4 |
+|    115 | MR.Umesh     |   34 | 72000.00000 |       3 |
+|    116 | MR.Vishal    |   30 | 59000.00000 |       2 |
+|    117 | MR.William   |   28 | 51000.00000 |       2 |
+|    118 | MR.Yogesh    |   32 | 66000.00000 |       3 |
+|    119 | MR.Zeenat    |   24 | 40000.00000 |       1 |
+|    120 | MR.Aarav     |   29 | 56000.00000 |       2 |
+|    121 | MR.Bhavya    |   27 | 47000.00000 |       4 |
+|    122 | MR.Cyril     |   35 | 78000.00000 |       3 |
+|    123 | MR.Dharani   |   26 | 44000.00000 |       1 |
+|    124 | MR.Eshwar    |   31 | 61000.00000 |       2 |
+|    125 | MR.Fiona     |   28 | 50000.00000 |       4 |
++--------+--------------+------+-------------+---------+
+125 rows in set (0.00 sec)
+
+mysql> UPDATE company_db2 SET emp_name=REPLACE(emp_name,'MR.','MRs.') WHERE emp_name NOT LIKE 'MRs.%' ;
+Query OK, 125 rows affected (0.02 sec)
+Rows matched: 125  Changed: 125  Warnings: 0
+
+mysql> SELECT * FROM company_db2 LIMIT 10;
++--------+------------+------+-------------+---------+
+| emp_id | emp_name   | age  | salary      | dept_id |
++--------+------------+------+-------------+---------+
+|      1 | MRs.Rahul  |   25 | 40000.23400 |       2 |
+|      2 | MRs.Sneha  |   30 | 55000.78900 |       3 |
+|      3 | MRs.Arjun  |   28 | 60000.56600 |       3 |
+|      4 | MRs.Meena  |   35 | 75000.37800 |       2 |
+|      5 | MRs.Kiran  |   26 | 45000.89000 |       4 |
+|      6 | MRs.Anjali |   29 | 50000.89000 |       2 |
+|      7 | MRs.Vikram |   32 | 80000.78400 |       3 |
+|      8 | MRs.Priya  |   27 | 47000.00000 |       1 |
+|      9 | MRs.Rohit  |   31 | 62000.00000 |       2 |
+|     10 | MRs.Neha   |   24 | 39000.00000 |       4 |
++--------+------------+------+-------------+---------+
+10 rows in set (0.00 sec)
+
+mysql> UPDATE company_db2 SET emp_name = REPLACE(emp_name,'MRs.','MR.') WHERE emp_name NOT LIKE 'MR.%' IN emp_id=1 ;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'IN emp_id=1' at line 1
+mysql>
+mysql>
+mysql>
+mysql>
+mysql>
+mysql> UPDATE company_db2 SET emp_name = REPLACE(emp_name,'MRs.','MR.') WHERE emp_id =1 ;
+Query OK, 1 row affected (0.01 sec)
+Rows matched: 1  Changed: 1  Warnings: 0
+
+mysql> SELECT * FROM company_db2 LIMIT 10;
++--------+------------+------+-------------+---------+
+| emp_id | emp_name   | age  | salary      | dept_id |
++--------+------------+------+-------------+---------+
+|      1 | MR.Rahul   |   25 | 40000.23400 |       2 |
+|      2 | MRs.Sneha  |   30 | 55000.78900 |       3 |
+|      3 | MRs.Arjun  |   28 | 60000.56600 |       3 |
+|      4 | MRs.Meena  |   35 | 75000.37800 |       2 |
+|      5 | MRs.Kiran  |   26 | 45000.89000 |       4 |
+|      6 | MRs.Anjali |   29 | 50000.89000 |       2 |
+|      7 | MRs.Vikram |   32 | 80000.78400 |       3 |
+|      8 | MRs.Priya  |   27 | 47000.00000 |       1 |
+|      9 | MRs.Rohit  |   31 | 62000.00000 |       2 |
+|     10 | MRs.Neha   |   24 | 39000.00000 |       4 |
++--------+------------+------+-------------+---------+
+10 rows in set (0.00 sec)
+
+mysql> UPDATE company_db2 SET emp_name = CONCAT(emp_name,'Kumar') WHERE emp_id=1;
+Query OK, 1 row affected (0.01 sec)
+Rows matched: 1  Changed: 1  Warnings: 0
+
+mysql> SELECT * FROM company_db2 LIMIT 10;
++--------+---------------+------+-------------+---------+
+| emp_id | emp_name      | age  | salary      | dept_id |
++--------+---------------+------+-------------+---------+
+|      1 | MR.RahulKumar |   25 | 40000.23400 |       2 |
+|      2 | MRs.Sneha     |   30 | 55000.78900 |       3 |
+|      3 | MRs.Arjun     |   28 | 60000.56600 |       3 |
+|      4 | MRs.Meena     |   35 | 75000.37800 |       2 |
+|      5 | MRs.Kiran     |   26 | 45000.89000 |       4 |
+|      6 | MRs.Anjali    |   29 | 50000.89000 |       2 |
+|      7 | MRs.Vikram    |   32 | 80000.78400 |       3 |
+|      8 | MRs.Priya     |   27 | 47000.00000 |       1 |
+|      9 | MRs.Rohit     |   31 | 62000.00000 |       2 |
+|     10 | MRs.Neha      |   24 | 39000.00000 |       4 |
++--------+---------------+------+-------------+---------+
+10 rows in set (0.00 sec)
+
+mysql>
+mysql>
+mysql>
+mysql>
+mysql> UPDATE company_db2 SET emp_name = REPLACE(emp_name,'Kumar',' Kumar) WHERE emp_id=1 ;
+    '>
+    '> ;
+    '> ;
+    '>
+    '>
+    '>
+    '>
+    '>
+    '>
+    '> ;;;
+    '> ';
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near '' at line 12
+mysql>
+mysql>
+mysql>
+mysql>
+mysql> UPDATE company_db2 SET emp_name = REPLACE(emp_name,'Kumar', ' kUMAR') WHERE emp_id=1;
+Query OK, 1 row affected (0.01 sec)
+Rows matched: 1  Changed: 1  Warnings: 0
+
+mysql> SELECT * FROM  company_db2 LIMIT 10;
++--------+----------------+------+-------------+---------+
+| emp_id | emp_name       | age  | salary      | dept_id |
++--------+----------------+------+-------------+---------+
+|      1 | MR.Rahul kUMAR |   25 | 40000.23400 |       2 |
+|      2 | MRs.Sneha      |   30 | 55000.78900 |       3 |
+|      3 | MRs.Arjun      |   28 | 60000.56600 |       3 |
+|      4 | MRs.Meena      |   35 | 75000.37800 |       2 |
+|      5 | MRs.Kiran      |   26 | 45000.89000 |       4 |
+|      6 | MRs.Anjali     |   29 | 50000.89000 |       2 |
+|      7 | MRs.Vikram     |   32 | 80000.78400 |       3 |
+|      8 | MRs.Priya      |   27 | 47000.00000 |       1 |
+|      9 | MRs.Rohit      |   31 | 62000.00000 |       2 |
+|     10 | MRs.Neha       |   24 | 39000.00000 |       4 |
++--------+----------------+------+-------------+---------+
+10 rows in set (0.00 sec)
+
+mysql> UPDATE company_db2 SET emp_name = REPLACE(emp_name,'MRs.','MR.') WHERE emp_name NOT LIKE '%MR' ; .
+Query OK, 124 rows affected (0.02 sec)
+Rows matched: 125  Changed: 124  Warnings: 0
+
+    ->
+    ->
+    -> ;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near '.' at line 1
+mysql> SELECT * FROM company_db2 LIMIT 10;
++--------+----------------+------+-------------+---------+
+| emp_id | emp_name       | age  | salary      | dept_id |
++--------+----------------+------+-------------+---------+
+|      1 | MR.Rahul kUMAR |   25 | 40000.23400 |       2 |
+|      2 | MR.Sneha       |   30 | 55000.78900 |       3 |
+|      3 | MR.Arjun       |   28 | 60000.56600 |       3 |
+|      4 | MR.Meena       |   35 | 75000.37800 |       2 |
+|      5 | MR.Kiran       |   26 | 45000.89000 |       4 |
+|      6 | MR.Anjali      |   29 | 50000.89000 |       2 |
+|      7 | MR.Vikram      |   32 | 80000.78400 |       3 |
+|      8 | MR.Priya       |   27 | 47000.00000 |       1 |
+|      9 | MR.Rohit       |   31 | 62000.00000 |       2 |
+|     10 | MR.Neha        |   24 | 39000.00000 |       4 |
++--------+----------------+------+-------------+---------+
+10 rows in set (0.00 sec)
+
+mysql> SELECT * FROM company_db2 ORDER BY age ASC LIMIT 10;
++--------+------------+------+-------------+---------+
+| emp_id | emp_name   | age  | salary      | dept_id |
++--------+------------+------+-------------+---------+
+|    101 | MR.Eileen  |   24 | 38000.00000 |       4 |
+|    119 | MR.Zeenat  |   24 | 40000.00000 |       1 |
+|     32 | MR.Neha    |   24 | 39000.00000 |       4 |
+|     85 | MR.Oviya   |   24 | 39000.00000 |       1 |
+|     69 | MR.Yamini  |   24 | 40000.00000 |       1 |
+|     49 | MR.Esha    |   24 | 37000.00000 |       1 |
+|     10 | MR.Neha    |   24 | 39000.00000 |       4 |
+|     79 | MR.Indu    |   25 | 41000.00000 |       1 |
+|     40 | MR.Deepika |   25 | 41000.00000 |       1 |
+|     23 | MR.Rahul   |   25 | 40000.00000 |       2 |
++--------+------------+------+-------------+---------+
+10 rows in set (0.00 sec)
+
+mysql> SELECT MIN(age) FROM company_db2;
++----------+
+| MIN(age) |
++----------+
+|       24 |
++----------+
+1 row in set (0.00 sec)
+
+mysql> SHOW TABLES
+    -> ;
++----------------------+
+| Tables_in_company_db |
++----------------------+
+| company_db2          |
+| employees            |
+| student_db           |
++----------------------+
+3 rows in set (0.00 sec)
+
+mysql> CREATE TABLE student (
+    ->     id INT AUTO_INCREMENT PRIMARY KEY,
+    ->     name VARCHAR(100) NOT NULL,
+    ->     age INT,
+    ->     grade VARCHAR(2)
+    -> );DFSDF
+Query OK, 0 rows affected (0.04 sec)
+
+    -> SHOW TABLES;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'DFSDF
+SHOW TABLES' at line 1
+mysql>
+mysql>
+mysql>
+mysql> SHOW TABLES;
++----------------------+
+| Tables_in_company_db |
++----------------------+
+| company_db2          |
+| employees            |
+| student              |
+| student_db           |
++----------------------+
+4 rows in set (0.00 sec)
+
+mysql> DESC student;
++-------+--------------+------+-----+---------+----------------+
+| Field | Type         | Null | Key | Default | Extra          |
++-------+--------------+------+-----+---------+----------------+
+| id    | int          | NO   | PRI | NULL    | auto_increment |
+| name  | varchar(100) | NO   |     | NULL    |                |
+| age   | int          | YES  |     | NULL    |                |
+| grade | varchar(2)   | YES  |     | NULL    |                |
++-------+--------------+------+-----+---------+----------------+
+4 rows in set (0.01 sec)
+
+mysql> INSERT INTO student (name, age, grade) VALUES
+    -> ('Alice Johnson', 20, 'A'),
+    -> ('Bob Smith', 22, 'B+'),
+    -> ('Charlie Brown', 19, 'B'),
+    -> ('Diana Prince', 21, 'A-'),
+    -> ('Evan Wright', 23, 'C');
+Query OK, 5 rows affected (0.01 sec)
+Records: 5  Duplicates: 0  Warnings: 0
+
+mysql> SELECT * FROM student;
++----+---------------+------+-------+
+| id | name          | age  | grade |
++----+---------------+------+-------+
+|  1 | Alice Johnson |   20 | A     |
+|  2 | Bob Smith     |   22 | B+    |
+|  3 | Charlie Brown |   19 | B     |
+|  4 | Diana Prince  |   21 | A-    |
+|  5 | Evan Wright   |   23 | C     |
++----+---------------+------+-------+
+5 rows in set (0.00 sec)
+
+mysql> DELETE TABLE student;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'TABLE student' at line 1
+mysql> DELETE student;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near '' at line 1
+mysql>
+mysql>
+mysql>
+mysql>
+mysql> DROP TABLE student;
+Query OK, 0 rows affected (0.03 sec)
+
+mysql> SHOW TABLES;
++----------------------+
+| Tables_in_company_db |
++----------------------+
+| company_db2          |
+| employees            |
+| student_db           |
++----------------------+
+3 rows in set (0.00 sec)
+
+mysql> CREATE TABLE student2_db (
+    ->     id INT AUTO_INCREMENT PRIMARY KEY,
+    ->     name VARCHAR(100) NOT NULL,
+    ->     age INT,
+    ->     grade VARCHAR(2)
+    -> );
+Query OK, 0 rows affected (0.03 sec)
+
+mysql> INSERT INTO student (name, age, grade) VALUES
+    -> ('Alice Johnson', 20, 'A'),
+    -> ('Bob Smith', 22, 'B+'),
+    -> ('Charlie Brown', 19, 'B'),
+    -> ('Diana Prince', 21, 'A-'),
+    -> ('Evan Wright', 23, 'C');
+ERROR 1146 (42S02): Table 'company_db.student' doesn't exist
+mysql>
+mysql>
+mysql>
+mysql> INSERT INTO student2_db (name, age, grade) VALUES
+    -> ('Alice Johnson', 20, 'A'),
+    -> ('Bob Smith', 22, 'B+'),
+    -> ('Charlie Brown', 19, 'B'),
+    -> ('Diana Prince', 21, 'A-'),
+    -> ('Evan Wright', 23, 'C');
+Query OK, 5 rows affected (0.01 sec)
+Records: 5  Duplicates: 0  Warnings: 0
+
+mysql> SELECT *  FROM student2_db;
++----+---------------+------+-------+
+| id | name          | age  | grade |
++----+---------------+------+-------+
+|  1 | Alice Johnson |   20 | A     |
+|  2 | Bob Smith     |   22 | B+    |
+|  3 | Charlie Brown |   19 | B     |
+|  4 | Diana Prince  |   21 | A-    |
+|  5 | Evan Wright   |   23 | C     |
++----+---------------+------+-------+
+5 rows in set (0.00 sec)
+
+mysql> DELETE FROM student2_db;
+Query OK, 5 rows affected (0.01 sec)
+
+mysql> SELECT * FROM student2_db;
+Empty set (0.00 sec)
+
+mysql> INSERT INTO student2_db (name, age, grade) VALUES
+    -> ('Alice Johnson', 20, 'A'),
+    -> ('Bob Smith', 22, 'B+'),
+    -> ('Charlie Brown', 19, 'B'),
+    -> ('Diana Prince', 21, 'A-'),
+    -> ('Evan Wright', 23, 'C');
+Query OK, 5 rows affected (0.01 sec)
+Records: 5  Duplicates: 0  Warnings: 0
+
+mysql>
+mysql>
+mysql>
+mysql> SELECT * FROM student2_db;
++----+---------------+------+-------+
+| id | name          | age  | grade |
++----+---------------+------+-------+
+|  6 | Alice Johnson |   20 | A     |
+|  7 | Bob Smith     |   22 | B+    |
+|  8 | Charlie Brown |   19 | B     |
+|  9 | Diana Prince  |   21 | A-    |
+| 10 | Evan Wright   |   23 | C     |
++----+---------------+------+-------+
+5 rows in set (0.00 sec)
+
+mysql> TRUNCAT FROM student2_db;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'TRUNCAT FROM student2_db' at line 1
+mysql> TRUNCAT TABLE student2_db;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'TRUNCAT TABLE student2_db' at line 1
+mysql> TRUNCATE TABLE student2_db;
+Query OK, 0 rows affected (0.04 sec)
+
+mysql> SELECT * FROM student2_db;
+Empty set (0.00 sec)
+
+mysql> INSERT INTO student2_db (name, age, grade) VALUES
+    -> ('Alice Johnson', 20, 'A'),
+    -> ('Bob Smith', 22, 'B+'),
+    -> ('Charlie Brown', 19, 'B'),
+    -> ('Diana Prince', 21, 'A-'),
+    -> ('Evan Wright', 23, 'C');
+Query OK, 5 rows affected (0.01 sec)
+Records: 5  Duplicates: 0  Warnings: 0
+
+mysql> SELECT * FROM student2_db;
++----+---------------+------+-------+
+| id | name          | age  | grade |
++----+---------------+------+-------+
+|  1 | Alice Johnson |   20 | A     |
+|  2 | Bob Smith     |   22 | B+    |
+|  3 | Charlie Brown |   19 | B     |
+|  4 | Diana Prince  |   21 | A-    |
+|  5 | Evan Wright   |   23 | C     |
++----+---------------+------+-------+
+5 rows in set (0.00 sec)
+
+mysql> DROP TABLE student2_db;
+Query OK, 0 rows affected (0.03 sec)
+
+mysql> SHOW TABLES;
++----------------------+
+| Tables_in_company_db |
++----------------------+
+| company_db2          |
+| employees            |
+| student_db           |
++----------------------+
+3 rows in set (0.00 sec)
+
+mysql> CREATE TABLE student2_db
+    ->     id INT AUTO_INCREMENT PRIMARY KEY,
+    ->     name VARCHAR(100) NOT NULL,
+    ->     age INT,
+    ->     grade VARCHAR(2)
+    -> );
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'id INT AUTO_INCREMENT PRIMARY KEY,
+    name VARCHAR(100) NOT NULL,
+    age INT,
+' at line 2
+mysql>
+mysql>
+mysql> CREATE TABLE student2_db (id INT AUTO_INCREMENT PRIMARY KEY,
+    ->     name VARCHAR(100) NOT NULL,
+    ->     age INT,
+    ->     grade VARCHAR(2)
+    -> );
+Query OK, 0 rows affected (0.03 sec)
+
+mysql> DESC student2_db;
++-------+--------------+------+-----+---------+----------------+
+| Field | Type         | Null | Key | Default | Extra          |
++-------+--------------+------+-----+---------+----------------+
+| id    | int          | NO   | PRI | NULL    | auto_increment |
+| name  | varchar(100) | NO   |     | NULL    |                |
+| age   | int          | YES  |     | NULL    |                |
+| grade | varchar(2)   | YES  |     | NULL    |                |
++-------+--------------+------+-----+---------+----------------+
+4 rows in set (0.00 sec)
+
+mysql> INSERT INTO student2_db (name, age, grade) VALUES
+    -> ('Alice Johnson', 20, 'A'),
+    -> ('Bob Smith', 22, 'B+'),
+    -> ('Charlie Brown', 19, 'B'),
+    -> ('Diana Prince', 21, 'A-'),
+    -> ('Evan Wright', 23, 'C');
+Query OK, 5 rows affected (0.01 sec)
+Records: 5  Duplicates: 0  Warnings: 0
+
+mysql> SELECT * FROM student2_db;
++----+---------------+------+-------+
+| id | name          | age  | grade |
++----+---------------+------+-------+
+|  1 | Alice Johnson |   20 | A     |
+|  2 | Bob Smith     |   22 | B+    |
+|  3 | Charlie Brown |   19 | B     |
+|  4 | Diana Prince  |   21 | A-    |
+|  5 | Evan Wright   |   23 | C     |
++----+---------------+------+-------+
+5 rows in set (0.00 sec)
+
+mysql> DELETE FROM student2_db WHERE id=3;
+Query OK, 1 row affected (0.01 sec)
+
+mysql> SELECT * FROM student2_db;
++----+---------------+------+-------+
+| id | name          | age  | grade |
++----+---------------+------+-------+
+|  1 | Alice Johnson |   20 | A     |
+|  2 | Bob Smith     |   22 | B+    |
+|  4 | Diana Prince  |   21 | A-    |
+|  5 | Evan Wright   |   23 | C     |
++----+---------------+------+-------+
+4 rows in set (0.00 sec)
+
+mysql> SELECT * FROM company_db2 LIMIT 10;
++--------+----------------+------+-------------+---------+
+| emp_id | emp_name       | age  | salary      | dept_id |
++--------+----------------+------+-------------+---------+
+|      1 | MR.Rahul kUMAR |   25 | 40000.23400 |       2 |
+|      2 | MR.Sneha       |   30 | 55000.78900 |       3 |
+|      3 | MR.Arjun       |   28 | 60000.56600 |       3 |
+|      4 | MR.Meena       |   35 | 75000.37800 |       2 |
+|      5 | MR.Kiran       |   26 | 45000.89000 |       4 |
+|      6 | MR.Anjali      |   29 | 50000.89000 |       2 |
+|      7 | MR.Vikram      |   32 | 80000.78400 |       3 |
+|      8 | MR.Priya       |   27 | 47000.00000 |       1 |
+|      9 | MR.Rohit       |   31 | 62000.00000 |       2 |
+|     10 | MR.Neha        |   24 | 39000.00000 |       4 |
++--------+----------------+------+-------------+---------+
+10 rows in set (0.00 sec)
+
+mysql> UPDATE student2_db SET name = 'Sujeeth' WHERE id=3 ;
+Query OK, 0 rows affected (0.00 sec)
+Rows matched: 0  Changed: 0  Warnings: 0
+
+mysql> SELECT * FROM student2_db;
++----+---------------+------+-------+
+| id | name          | age  | grade |
++----+---------------+------+-------+
+|  1 | Alice Johnson |   20 | A     |
+|  2 | Bob Smith     |   22 | B+    |
+|  4 | Diana Prince  |   21 | A-    |
+|  5 | Evan Wright   |   23 | C     |
++----+---------------+------+-------+
+4 rows in set (0.00 sec)
+
+mysql> UPDATE student2_db SET name = CONCAT(name , ' Kumar') WHERE name NOT LIKE '% Kumar' ;
+Query OK, 4 rows affected (0.01 sec)
+Rows matched: 4  Changed: 4  Warnings: 0
+
+mysql> SELECT * FROM student2_db;
++----+---------------------+------+-------+
+| id | name                | age  | grade |
++----+---------------------+------+-------+
+|  1 | Alice Johnson Kumar |   20 | A     |
+|  2 | Bob Smith Kumar     |   22 | B+    |
+|  4 | Diana Prince Kumar  |   21 | A-    |
+|  5 | Evan Wright Kumar   |   23 | C     |
++----+---------------------+------+-------+
+4 rows in set (0.00 sec)
+
+mysql> UPDATE student2_db SET name = REPLACE(name,'Alice Johnson Kumar' , 'Alice Johnson') WHERE id=1 ;
+Query OK, 1 row affected (0.01 sec)
+Rows matched: 1  Changed: 1  Warnings: 0
+
+mysql> SELECT * FROM student2_db;
++----+--------------------+------+-------+
+| id | name               | age  | grade |
++----+--------------------+------+-------+
+|  1 | Alice Johnson      |   20 | A     |
+|  2 | Bob Smith Kumar    |   22 | B+    |
+|  4 | Diana Prince Kumar |   21 | A-    |
+|  5 | Evan Wright Kumar  |   23 | C     |
++----+--------------------+------+-------+
+4 rows in set (0.00 sec)
+
+mysql> UPDATE student2_db SET age = REPLACE(age,20,23) WHERE id=1 ;
+Query OK, 1 row affected (0.01 sec)
+Rows matched: 1  Changed: 1  Warnings: 0
+
+mysql> SELECT * FROM student2_db;
++----+--------------------+------+-------+
+| id | name               | age  | grade |
++----+--------------------+------+-------+
+|  1 | Alice Johnson      |   23 | A     |
+|  2 | Bob Smith Kumar    |   22 | B+    |
+|  4 | Diana Prince Kumar |   21 | A-    |
+|  5 | Evan Wright Kumar  |   23 | C     |
++----+--------------------+------+-------+
+4 rows in set (0.00 sec)
+
+mysql> UPDATE student2_db SET name = CONCAT('Mr.' , name) WHERE name NOT LIKE 'Mr.%' ;
+Query OK, 4 rows affected (0.01 sec)
+Rows matched: 4  Changed: 4  Warnings: 0
+
+mysql> SELECT * FROM student2_db;
++----+-----------------------+------+-------+
+| id | name                  | age  | grade |
++----+-----------------------+------+-------+
+|  1 | Mr.Alice Johnson      |   23 | A     |
+|  2 | Mr.Bob Smith Kumar    |   22 | B+    |
+|  4 | Mr.Diana Prince Kumar |   21 | A-    |
+|  5 | Mr.Evan Wright Kumar  |   23 | C     |
++----+-----------------------+------+-------+
+4 rows in set (0.00 sec)
+
+mysql> DELETE FROM student2_db;
+Query OK, 4 rows affected (0.01 sec)
+
+mysql> SELECT * FROM student2_db;
+Empty set (0.00 sec)
+
+mysql> DESC student2_db;
++-------+--------------+------+-----+---------+----------------+
+| Field | Type         | Null | Key | Default | Extra          |
++-------+--------------+------+-----+---------+----------------+
+| id    | int          | NO   | PRI | NULL    | auto_increment |
+| name  | varchar(100) | NO   |     | NULL    |                |
+| age   | int          | YES  |     | NULL    |                |
+| grade | varchar(2)   | YES  |     | NULL    |                |
++-------+--------------+------+-----+---------+----------------+
+4 rows in set (0.00 sec)
+
+mysql> TRUNCATE TABLE student2_db;
+Query OK, 0 rows affected (0.04 sec)
+
+mysql> SHOW TABLES;
++----------------------+
+| Tables_in_company_db |
++----------------------+
+| company_db2          |
+| employees            |
+| student2_db          |
+| student_db           |
++----------------------+
+4 rows in set (0.00 sec)
+
+mysql> DROP TABLE student2_db;
+Query OK, 0 rows affected (0.03 sec)
+
+mysql> SHOW TABLES;
++----------------------+
+| Tables_in_company_db |
++----------------------+
+| company_db2          |
+| employees            |
+| student_db           |
++----------------------+
+3 rows in set (0.00 sec)
+
+mysql>
+mysql>
+mysql> CREATE TABLE student (
+    ->     id INT AUTO_INCREMENT PRIMARY KEY,
+    ->     name VARCHAR(100) NOT NULL,
+    ->     age INT,
+    ->     grade VARCHAR(2)
+    -> );
+Query OK, 0 rows affected (0.03 sec)
+
+mysql> DESC student;
++-------+--------------+------+-----+---------+----------------+
+| Field | Type         | Null | Key | Default | Extra          |
++-------+--------------+------+-----+---------+----------------+
+| id    | int          | NO   | PRI | NULL    | auto_increment |
+| name  | varchar(100) | NO   |     | NULL    |                |
+| age   | int          | YES  |     | NULL    |                |
+| grade | varchar(2)   | YES  |     | NULL    |                |
++-------+--------------+------+-----+---------+----------------+
+4 rows in set (0.00 sec)
+
+mysql> INSERT INTO student (name, age, grade) VALUES
+    -> ('Alice Johnson', 20, 'A'),
+    -> ('Bob Smith', 22, 'B+'),
+    -> ('Charlie Brown', 19, 'B'),
+    -> ('Diana Prince', 21, 'A-'),
+    -> ('Evan Wright', 23, 'C');
+Query OK, 5 rows affected (0.01 sec)
+Records: 5  Duplicates: 0  Warnings: 0
+
+mysql> SELECT * FROM student;
++----+---------------+------+-------+
+| id | name          | age  | grade |
++----+---------------+------+-------+
+|  1 | Alice Johnson |   20 | A     |
+|  2 | Bob Smith     |   22 | B+    |
+|  3 | Charlie Brown |   19 | B     |
+|  4 | Diana Prince  |   21 | A-    |
+|  5 | Evan Wright   |   23 | C     |
++----+---------------+------+-------+
+5 rows in set (0.00 sec)
+
+mysql> ALTER TABLE student ADD COLUMN Gender;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near '' at line 1
+mysql>
+mysql>
+mysql>
+mysql>
+mysql>
+mysql>
+mysql>
+mysql> ALTER TABLE student ADD Gender Varchar(20);
+Query OK, 0 rows affected (0.04 sec)
+Records: 0  Duplicates: 0  Warnings: 0
+
+mysql> SELECT * FROM student;
++----+---------------+------+-------+--------+
+| id | name          | age  | grade | Gender |
++----+---------------+------+-------+--------+
+|  1 | Alice Johnson |   20 | A     | NULL   |
+|  2 | Bob Smith     |   22 | B+    | NULL   |
+|  3 | Charlie Brown |   19 | B     | NULL   |
+|  4 | Diana Prince  |   21 | A-    | NULL   |
+|  5 | Evan Wright   |   23 | C     | NULL   |
++----+---------------+------+-------+--------+
+5 rows in set (0.00 sec)
+
+mysql> UPDATE student SET Gender='MALE' WHERE Gender NOT LIKE 'MALE%' ;
+Query OK, 0 rows affected (0.00 sec)
+Rows matched: 0  Changed: 0  Warnings: 0
+
+mysql> SELECT * FROM student;
++----+---------------+------+-------+--------+
+| id | name          | age  | grade | Gender |
++----+---------------+------+-------+--------+
+|  1 | Alice Johnson |   20 | A     | NULL   |
+|  2 | Bob Smith     |   22 | B+    | NULL   |
+|  3 | Charlie Brown |   19 | B     | NULL   |
+|  4 | Diana Prince  |   21 | A-    | NULL   |
+|  5 | Evan Wright   |   23 | C     | NULL   |
++----+---------------+------+-------+--------+
+5 rows in set (0.00 sec)
+
+mysql> INSERT INTO student(Gender) VALUES ("MALE");
+ERROR 1364 (HY000): Field 'name' doesn't have a default value
+mysql>
+mysql>
+mysql> UPDATE student SET Gender = REPLACE(Gender,"NULL","MALE") WHERE Gender NOT LIKE "%MALE%" ;
+Query OK, 0 rows affected (0.00 sec)
+Rows matched: 0  Changed: 0  Warnings: 0
+
+mysql> SELECT * FROM student;
++----+---------------+------+-------+--------+
+| id | name          | age  | grade | Gender |
++----+---------------+------+-------+--------+
+|  1 | Alice Johnson |   20 | A     | NULL   |
+|  2 | Bob Smith     |   22 | B+    | NULL   |
+|  3 | Charlie Brown |   19 | B     | NULL   |
+|  4 | Diana Prince  |   21 | A-    | NULL   |
+|  5 | Evan Wright   |   23 | C     | NULL   |
++----+---------------+------+-------+--------+
+5 rows in set (0.00 sec)
+
+mysql> UPDATE student SET Gender = REPLACE(Gender,"NULL","MALE") WHERE Gender NOT LIKE 'MALE%' ;
+Query OK, 0 rows affected (0.00 sec)
+Rows matched: 0  Changed: 0  Warnings: 0
+
+mysql> SELECT * FROM student;
++----+---------------+------+-------+--------+
+| id | name          | age  | grade | Gender |
++----+---------------+------+-------+--------+
+|  1 | Alice Johnson |   20 | A     | NULL   |
+|  2 | Bob Smith     |   22 | B+    | NULL   |
+|  3 | Charlie Brown |   19 | B     | NULL   |
+|  4 | Diana Prince  |   21 | A-    | NULL   |
+|  5 | Evan Wright   |   23 | C     | NULL   |
++----+---------------+------+-------+--------+
+5 rows in set (0.00 sec)
+
+mysql> UPDATE student SET Gender = "MALE" WHERE id=1;
+Query OK, 1 row affected (0.01 sec)
+Rows matched: 1  Changed: 1  Warnings: 0
+
+mysql> SELECT * FROM student;
++----+---------------+------+-------+--------+
+| id | name          | age  | grade | Gender |
++----+---------------+------+-------+--------+
+|  1 | Alice Johnson |   20 | A     | MALE   |
+|  2 | Bob Smith     |   22 | B+    | NULL   |
+|  3 | Charlie Brown |   19 | B     | NULL   |
+|  4 | Diana Prince  |   21 | A-    | NULL   |
+|  5 | Evan Wright   |   23 | C     | NULL   |
++----+---------------+------+-------+--------+
+5 rows in set (0.00 sec)
+
+mysql> ALTER TABLE student DROP COLUMN Gender;
+Query OK, 0 rows affected (0.03 sec)
+Records: 0  Duplicates: 0  Warnings: 0
+
+mysql> SELECT * FROM student;
++----+---------------+------+-------+
+| id | name          | age  | grade |
++----+---------------+------+-------+
+|  1 | Alice Johnson |   20 | A     |
+|  2 | Bob Smith     |   22 | B+    |
+|  3 | Charlie Brown |   19 | B     |
+|  4 | Diana Prince  |   21 | A-    |
+|  5 | Evan Wright   |   23 | C     |
++----+---------------+------+-------+
+5 rows in set (0.00 sec)
+
+mysql>
+mysql>
+mysql>
+mysql>
+mysql>
+mysql> DELETE student;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near '' at line 1
+mysql>
+mysql>
+mysql>
+mysql>
+mysql>
+mysql> DELETE FROM student;
+Query OK, 5 rows affected (0.01 sec)
+
+mysql>
+mysql>
+mysql>
+mysql>
+mysql>
+mysql> SELECT * FROM student;
+Empty set (0.00 sec)
+
+mysql>
+mysql>
+mysql>
+mysql>
+mysql> INSERT INTO student (name, age, grade) VALUES
+    -> ('Alice Johnson', 20, 'A'),
+    -> ('Bob Smith', 22, 'B+'),
+    -> ('Charlie Brown', 19, 'B'),
+    -> ('Diana Prince', 21, 'A-'),
+    -> ('Evan Wright', 23, 'C');
+Query OK, 5 rows affected (0.01 sec)
+Records: 5  Duplicates: 0  Warnings: 0
+
+mysql> SELECT * FROM student;
++----+---------------+------+-------+
+| id | name          | age  | grade |
++----+---------------+------+-------+
+|  6 | Alice Johnson |   20 | A     |
+|  7 | Bob Smith     |   22 | B+    |
+|  8 | Charlie Brown |   19 | B     |
+|  9 | Diana Prince  |   21 | A-    |
+| 10 | Evan Wright   |   23 | C     |
++----+---------------+------+-------+
+5 rows in set (0.00 sec)
+
+mysql> TRUNCATE TABLE student;
+Query OK, 0 rows affected (0.04 sec)
+
+mysql> SELECT * FROM student;
+Empty set (0.00 sec)
+
+mysql> INSERT INTO student (name, age, grade) VALUES
+    ->     -> ('Alice Johnson', 20, 'A'),
+    ->     -> ('Bob Smith', 22, 'B+'),
+    ->     -> ('Charlie Brown', 19, 'B'),
+    ->     -> ('Diana Prince', 21, 'A-'),
+    ->     -> ('Evan Wright', 23, 'C');
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near '-> ('Alice Johnson', 20, 'A'),
+    -> ('Bob Smith', 22, 'B+'),
+    -> ('Charlie ' at line 2
+mysql>
+mysql>
+mysql>
+mysql>
+mysql>
+mysql>
+mysql> INSERT INTO student (name, age, grade) VALUES
+    -> ('Alice Johnson', 20, 'A'),
+    -> ('Bob Smith', 22, 'B+'),
+    -> ('Charlie Brown', 19, 'B'),
+    -> ('Diana Prince', 21, 'A-'),
+    -> ('Evan Wright', 23, 'C');
+Query OK, 5 rows affected (0.01 sec)
+Records: 5  Duplicates: 0  Warnings: 0
+
+mysql>
+mysql>
+mysql>
+mysql>
+mysql>
+mysql>
+mysql> SELECT * FROM student;
++----+---------------+------+-------+
+| id | name          | age  | grade |
++----+---------------+------+-------+
+|  1 | Alice Johnson |   20 | A     |
+|  2 | Bob Smith     |   22 | B+    |
+|  3 | Charlie Brown |   19 | B     |
+|  4 | Diana Prince  |   21 | A-    |
+|  5 | Evan Wright   |   23 | C     |
++----+---------------+------+-------+
+5 rows in set (0.00 sec)
+
+mysql> DROP student;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'student' at line 1
+mysql>
+mysql>
+mysql>
+mysql>
+mysql>
+mysql>
+mysql> DROP TABLE student;
+Query OK, 0 rows affected (0.03 sec)
+
+mysql> SHOW TABLES ;
++----------------------+
+| Tables_in_company_db |
++----------------------+
+| company_db2          |
+| employees            |
+| student_db           |
++----------------------+
+3 rows in set (0.00 sec)
+
+mysql>
+mysql>
+mysql>
+mysql>
+mysql>
+mysql>
+mysql>
+mysql>
+mysql> CREATE TABLE student (
+    ->     id INT AUTO_INCREMENT PRIMARY KEY,
+    ->     name VARCHAR(100) NOT NULL,
+    ->     age INT,
+    ->     grade VARCHAR(2)
+    -> );
+Query OK, 0 rows affected (0.03 sec)
+
+mysql>
+mysql>
+mysql>
+mysql>
+mysql> INSERT INTO student (name, age, grade) VALUES
+    -> ('Alice Johnson', 20, 'A'),
+    -> ('Bob Smith', 22, 'B+'),
+    -> ('Charlie Brown', 19, 'B'),
+    -> ('Diana Prince', 21, 'A-'),
+    -> ('Evan Wright', 23, 'C');
+Query OK, 5 rows affected (0.01 sec)
+Records: 5  Duplicates: 0  Warnings: 0
+
+mysql>
+mysql>
+mysql>
+mysql>
+mysql>
+mysql>
+mysql> SELECT * FROM student;
++----+---------------+------+-------+
+| id | name          | age  | grade |
++----+---------------+------+-------+
+|  1 | Alice Johnson |   20 | A     |
+|  2 | Bob Smith     |   22 | B+    |
+|  3 | Charlie Brown |   19 | B     |
+|  4 | Diana Prince  |   21 | A-    |
+|  5 | Evan Wright   |   23 | C     |
++----+---------------+------+-------+
+5 rows in set (0.00 sec)
+
+mysql>
+mysql>
+mysql>
+mysql>
+mysql>
+mysql>
+mysql>
+mysql>
+mysql> SELECT * FROM company_db2 LIMIT 20;
++--------+----------------+------+-------------+---------+
+| emp_id | emp_name       | age  | salary      | dept_id |
++--------+----------------+------+-------------+---------+
+|      1 | MR.Rahul kUMAR |   25 | 40000.23400 |       2 |
+|      2 | MR.Sneha       |   30 | 55000.78900 |       3 |
+|      3 | MR.Arjun       |   28 | 60000.56600 |       3 |
+|      4 | MR.Meena       |   35 | 75000.37800 |       2 |
+|      5 | MR.Kiran       |   26 | 45000.89000 |       4 |
+|      6 | MR.Anjali      |   29 | 50000.89000 |       2 |
+|      7 | MR.Vikram      |   32 | 80000.78400 |       3 |
+|      8 | MR.Priya       |   27 | 47000.00000 |       1 |
+|      9 | MR.Rohit       |   31 | 62000.00000 |       2 |
+|     10 | MR.Neha        |   24 | 39000.00000 |       4 |
+|     11 | MR.Amit        |   36 | 85000.00000 |       3 |
+|     12 | MR.Divya       |   29 | 52000.00000 |       2 |
+|     13 | MR.Suresh      |   40 | 95000.00000 |       3 |
+|     14 | MR.Pooja       |   26 | 43000.00000 |       1 |
+|     15 | MR.Nikhil      |   33 | 68000.00000 |       2 |
+|     16 | MR.Kavya       |   28 | 51000.00000 |       4 |
+|     17 | MR.Manoj       |   37 | 78000.00000 |       3 |
+|     18 | MR.Deepika     |   25 | 41000.00000 |       1 |
+|     19 | MR.Varun       |   30 | 59000.00000 |       2 |
+|     20 | MR.Lakshmi     |   34 | 72000.00000 |       4 |
++--------+----------------+------+-------------+---------+
+20 rows in set (0.00 sec)
+
+mysql> SELECT * FROM company_db2 WHERE salary>10000 ;
++--------+----------------+------+-------------+---------+
+| emp_id | emp_name       | age  | salary      | dept_id |
++--------+----------------+------+-------------+---------+
+|      1 | MR.Rahul kUMAR |   25 | 40000.23400 |       2 |
+|      2 | MR.Sneha       |   30 | 55000.78900 |       3 |
+|      3 | MR.Arjun       |   28 | 60000.56600 |       3 |
+|      4 | MR.Meena       |   35 | 75000.37800 |       2 |
+|      5 | MR.Kiran       |   26 | 45000.89000 |       4 |
+|      6 | MR.Anjali      |   29 | 50000.89000 |       2 |
+|      7 | MR.Vikram      |   32 | 80000.78400 |       3 |
+|      8 | MR.Priya       |   27 | 47000.00000 |       1 |
+|      9 | MR.Rohit       |   31 | 62000.00000 |       2 |
+|     10 | MR.Neha        |   24 | 39000.00000 |       4 |
+|     11 | MR.Amit        |   36 | 85000.00000 |       3 |
+|     12 | MR.Divya       |   29 | 52000.00000 |       2 |
+|     13 | MR.Suresh      |   40 | 95000.00000 |       3 |
+|     14 | MR.Pooja       |   26 | 43000.00000 |       1 |
+|     15 | MR.Nikhil      |   33 | 68000.00000 |       2 |
+|     16 | MR.Kavya       |   28 | 51000.00000 |       4 |
+|     17 | MR.Manoj       |   37 | 78000.00000 |       3 |
+|     18 | MR.Deepika     |   25 | 41000.00000 |       1 |
+|     19 | MR.Varun       |   30 | 59000.00000 |       2 |
+|     20 | MR.Lakshmi     |   34 | 72000.00000 |       4 |
+|     21 | MR.Tarun       |   27 | 46000.00000 |       1 |
+|     22 | MR.Harsha      |   32 | 64000.00000 |       2 |
+|     23 | MR.Rahul       |   25 | 40000.00000 |       2 |
+|     24 | MR.Sneha       |   30 | 55000.00000 |       1 |
+|     25 | MR.Arjun       |   28 | 60000.00000 |       2 |
+|     26 | MR.Meena       |   35 | 75000.00000 |       3 |
+|     27 | MR.Kiran       |   26 | 45000.00000 |       4 |
+|     28 | MR.Anjali      |   29 | 50000.00000 |       2 |
+|     29 | MR.Vikram      |   32 | 80000.00000 |       3 |
+|     30 | MR.Priya       |   27 | 47000.00000 |       1 |
+|     31 | MR.Rohit       |   31 | 62000.00000 |       2 |
+|     32 | MR.Neha        |   24 | 39000.00000 |       4 |
+|     33 | MR.Amit        |   36 | 85000.00000 |       3 |
+|     34 | MR.Divya       |   29 | 52000.00000 |       2 |
+|     35 | MR.Suresh      |   40 | 95000.00000 |       3 |
+|     36 | MR.Pooja       |   26 | 43000.00000 |       1 |
+|     37 | MR.Nikhil      |   33 | 68000.00000 |       2 |
+|     38 | MR.Kavya       |   28 | 51000.00000 |       4 |
+|     39 | MR.Manoj       |   37 | 78000.00000 |       3 |
+|     40 | MR.Deepika     |   25 | 41000.00000 |       1 |
+|     41 | MR.Varun       |   30 | 59000.00000 |       2 |
+|     42 | MR.Lakshmi     |   34 | 72000.00000 |       4 |
+|     43 | MR.Tarun       |   27 | 46000.00000 |       1 |
+|     44 | MR.Harsha      |   32 | 64000.00000 |       2 |
+|     45 | MR.Ajay        |   29 | 53000.00000 |       3 |
+|     46 | MR.Bhavana     |   26 | 44000.00000 |       4 |
+|     47 | MR.Chandu      |   31 | 61000.00000 |       2 |
+|     48 | MR.Dinesh      |   38 | 82000.00000 |       3 |
+|     49 | MR.Esha        |   24 | 37000.00000 |       1 |
+|     50 | MR.Farhan      |   35 | 76000.00000 |       2 |
+|     51 | MR.Gopal       |   28 | 50000.00000 |       4 |
+|     52 | MR.Hema        |   30 | 58000.00000 |       1 |
+|     53 | MR.Ishaan      |   27 | 47000.00000 |       2 |
+|     54 | MR.Jyothi      |   33 | 69000.00000 |       3 |
+|     55 | MR.Karthik     |   29 | 54000.00000 |       2 |
+|     56 | MR.Lavanya     |   25 | 42000.00000 |       4 |
+|     57 | MR.Mohan       |   36 | 87000.00000 |       3 |
+|     58 | MR.Nandini     |   28 | 49000.00000 |       1 |
+|     59 | MR.Omkar       |   31 | 63000.00000 |       2 |
+|     60 | MR.Pavan       |   34 | 71000.00000 |       3 |
+|     61 | MR.Qadir       |   27 | 46000.00000 |       4 |
+|     62 | MR.Ramesh      |   39 | 91000.00000 |       3 |
+|     63 | MR.Sanjana     |   26 | 45000.00000 |       1 |
+|     64 | MR.Teja        |   30 | 60000.00000 |       2 |
+|     65 | MR.Usha        |   29 | 52000.00000 |       4 |
+|     66 | MR.Venu        |   35 | 78000.00000 |       3 |
+|     67 | MR.Wasim       |   28 | 51000.00000 |       2 |
+|     68 | MR.Xavier      |   32 | 66000.00000 |       3 |
+|     69 | MR.Yamini      |   24 | 40000.00000 |       1 |
+|     70 | MR.Zubin       |   33 | 70000.00000 |       2 |
+|     71 | MR.Abhi        |   27 | 48000.00000 |       4 |
+|     72 | MR.Bharath     |   31 | 62000.00000 |       2 |
+|     73 | MR.Charan      |   29 | 56000.00000 |       3 |
+|     74 | MR.Devi        |   26 | 43000.00000 |       1 |
+|     75 | MR.Eswar       |   37 | 84000.00000 |       3 |
+|     76 | MR.Fathima     |   28 | 50000.00000 |       4 |
+|     77 | MR.Ganesh      |   30 | 59000.00000 |       2 |
+|     78 | MR.Hari        |   34 | 73000.00000 |       3 |
+|     79 | MR.Indu        |   25 | 41000.00000 |       1 |
+|     80 | MR.Jagan       |   32 | 65000.00000 |       2 |
+|     81 | MR.Keerthi     |   27 | 47000.00000 |       4 |
+|     82 | MR.Lokesh      |   36 | 88000.00000 |       3 |
+|     83 | MR.Madhu       |   29 | 53000.00000 |       2 |
+|     84 | MR.Naveen      |   31 | 61000.00000 |       2 |
+|     85 | MR.Oviya       |   24 | 39000.00000 |       1 |
+|     86 | MR.Prakash     |   38 | 92000.00000 |       3 |
+|     87 | MR.Queen       |   26 | 45000.00000 |       4 |
+|     88 | MR.Raghu       |   30 | 58000.00000 |       2 |
+|     89 | MR.Shalini     |   28 | 51000.00000 |       1 |
+|     90 | MR.Tanmay      |   35 | 77000.00000 |       3 |
+|     91 | MR.Uday        |   27 | 46000.00000 |       4 |
+|     92 | MR.Vaishnavi   |   33 | 69000.00000 |       2 |
+|     93 | MR.Waseem      |   29 | 55000.00000 |       2 |
+|     94 | MR.Xena        |   25 | 42000.00000 |       1 |
+|     95 | MR.Yash        |   34 | 74000.00000 |       3 |
+|     96 | MR.Zara        |   28 | 50000.00000 |       4 |
+|     97 | MR.Akhil       |   31 | 63000.00000 |       2 |
+|     98 | MR.Bindu       |   26 | 44000.00000 |       1 |
+|     99 | MR.Chetan      |   37 | 86000.00000 |       3 |
+|    100 | MR.Dhruv       |   29 | 54000.00000 |       2 |
+|    101 | MR.Eileen      |   24 | 38000.00000 |       4 |
+|    102 | MR.Faizal      |   32 | 67000.00000 |       2 |
+|    103 | MR.Gowri       |   27 | 47000.00000 |       1 |
+|    104 | MR.Hemant      |   36 | 89000.00000 |       3 |
+|    105 | MR.Irene       |   30 | 60000.00000 |       4 |
+|    106 | MR.Joseph      |   28 | 52000.00000 |       2 |
+|    107 | MR.Kishore     |   35 | 76000.00000 |       3 |
+|    108 | MR.Latha       |   25 | 41000.00000 |       1 |
+|    109 | MR.Mithun      |   33 | 68000.00000 |       2 |
+|    110 | MR.Niharika    |   29 | 55000.00000 |       4 |
+|    111 | MR.Pranav      |   31 | 62000.00000 |       2 |
+|    112 | MR.Ritika      |   26 | 43000.00000 |       1 |
+|    113 | MR.Sathish     |   38 | 93000.00000 |       3 |
+|    114 | MR.Trisha      |   27 | 48000.00000 |       4 |
+|    115 | MR.Umesh       |   34 | 72000.00000 |       3 |
+|    116 | MR.Vishal      |   30 | 59000.00000 |       2 |
+|    117 | MR.William     |   28 | 51000.00000 |       2 |
+|    118 | MR.Yogesh      |   32 | 66000.00000 |       3 |
+|    119 | MR.Zeenat      |   24 | 40000.00000 |       1 |
+|    120 | MR.Aarav       |   29 | 56000.00000 |       2 |
+|    121 | MR.Bhavya      |   27 | 47000.00000 |       4 |
+|    122 | MR.Cyril       |   35 | 78000.00000 |       3 |
+|    123 | MR.Dharani     |   26 | 44000.00000 |       1 |
+|    124 | MR.Eshwar      |   31 | 61000.00000 |       2 |
+|    125 | MR.Fiona       |   28 | 50000.00000 |       4 |
++--------+----------------+------+-------------+---------+
+125 rows in set (0.00 sec)
+
+mysql> SELECT COUNt(*) FROM company_db2 WHERE salary>10000 ;
++----------+
+| COUNt(*) |
++----------+
+|      125 |
++----------+
+1 row in set (0.00 sec)
+
+mysql> SELECT * FROM company_db2 WHERE salary = 40000 ;
++--------+-----------+------+-------------+---------+
+| emp_id | emp_name  | age  | salary      | dept_id |
++--------+-----------+------+-------------+---------+
+|     23 | MR.Rahul  |   25 | 40000.00000 |       2 |
+|     69 | MR.Yamini |   24 | 40000.00000 |       1 |
+|    119 | MR.Zeenat |   24 | 40000.00000 |       1 |
++--------+-----------+------+-------------+---------+
+3 rows in set (0.00 sec)
+
+mysql> SELECT * FROM company_db2 WHERE salary>40000 ;
++--------+----------------+------+-------------+---------+
+| emp_id | emp_name       | age  | salary      | dept_id |
++--------+----------------+------+-------------+---------+
+|      1 | MR.Rahul kUMAR |   25 | 40000.23400 |       2 |
+|      2 | MR.Sneha       |   30 | 55000.78900 |       3 |
+|      3 | MR.Arjun       |   28 | 60000.56600 |       3 |
+|      4 | MR.Meena       |   35 | 75000.37800 |       2 |
+|      5 | MR.Kiran       |   26 | 45000.89000 |       4 |
+|      6 | MR.Anjali      |   29 | 50000.89000 |       2 |
+|      7 | MR.Vikram      |   32 | 80000.78400 |       3 |
+|      8 | MR.Priya       |   27 | 47000.00000 |       1 |
+|      9 | MR.Rohit       |   31 | 62000.00000 |       2 |
+|     11 | MR.Amit        |   36 | 85000.00000 |       3 |
+|     12 | MR.Divya       |   29 | 52000.00000 |       2 |
+|     13 | MR.Suresh      |   40 | 95000.00000 |       3 |
+|     14 | MR.Pooja       |   26 | 43000.00000 |       1 |
+|     15 | MR.Nikhil      |   33 | 68000.00000 |       2 |
+|     16 | MR.Kavya       |   28 | 51000.00000 |       4 |
+|     17 | MR.Manoj       |   37 | 78000.00000 |       3 |
+|     18 | MR.Deepika     |   25 | 41000.00000 |       1 |
+|     19 | MR.Varun       |   30 | 59000.00000 |       2 |
+|     20 | MR.Lakshmi     |   34 | 72000.00000 |       4 |
+|     21 | MR.Tarun       |   27 | 46000.00000 |       1 |
+|     22 | MR.Harsha      |   32 | 64000.00000 |       2 |
+|     24 | MR.Sneha       |   30 | 55000.00000 |       1 |
+|     25 | MR.Arjun       |   28 | 60000.00000 |       2 |
+|     26 | MR.Meena       |   35 | 75000.00000 |       3 |
+|     27 | MR.Kiran       |   26 | 45000.00000 |       4 |
+|     28 | MR.Anjali      |   29 | 50000.00000 |       2 |
+|     29 | MR.Vikram      |   32 | 80000.00000 |       3 |
+|     30 | MR.Priya       |   27 | 47000.00000 |       1 |
+|     31 | MR.Rohit       |   31 | 62000.00000 |       2 |
+|     33 | MR.Amit        |   36 | 85000.00000 |       3 |
+|     34 | MR.Divya       |   29 | 52000.00000 |       2 |
+|     35 | MR.Suresh      |   40 | 95000.00000 |       3 |
+|     36 | MR.Pooja       |   26 | 43000.00000 |       1 |
+|     37 | MR.Nikhil      |   33 | 68000.00000 |       2 |
+|     38 | MR.Kavya       |   28 | 51000.00000 |       4 |
+|     39 | MR.Manoj       |   37 | 78000.00000 |       3 |
+|     40 | MR.Deepika     |   25 | 41000.00000 |       1 |
+|     41 | MR.Varun       |   30 | 59000.00000 |       2 |
+|     42 | MR.Lakshmi     |   34 | 72000.00000 |       4 |
+|     43 | MR.Tarun       |   27 | 46000.00000 |       1 |
+|     44 | MR.Harsha      |   32 | 64000.00000 |       2 |
+|     45 | MR.Ajay        |   29 | 53000.00000 |       3 |
+|     46 | MR.Bhavana     |   26 | 44000.00000 |       4 |
+|     47 | MR.Chandu      |   31 | 61000.00000 |       2 |
+|     48 | MR.Dinesh      |   38 | 82000.00000 |       3 |
+|     50 | MR.Farhan      |   35 | 76000.00000 |       2 |
+|     51 | MR.Gopal       |   28 | 50000.00000 |       4 |
+|     52 | MR.Hema        |   30 | 58000.00000 |       1 |
+|     53 | MR.Ishaan      |   27 | 47000.00000 |       2 |
+|     54 | MR.Jyothi      |   33 | 69000.00000 |       3 |
+|     55 | MR.Karthik     |   29 | 54000.00000 |       2 |
+|     56 | MR.Lavanya     |   25 | 42000.00000 |       4 |
+|     57 | MR.Mohan       |   36 | 87000.00000 |       3 |
+|     58 | MR.Nandini     |   28 | 49000.00000 |       1 |
+|     59 | MR.Omkar       |   31 | 63000.00000 |       2 |
+|     60 | MR.Pavan       |   34 | 71000.00000 |       3 |
+|     61 | MR.Qadir       |   27 | 46000.00000 |       4 |
+|     62 | MR.Ramesh      |   39 | 91000.00000 |       3 |
+|     63 | MR.Sanjana     |   26 | 45000.00000 |       1 |
+|     64 | MR.Teja        |   30 | 60000.00000 |       2 |
+|     65 | MR.Usha        |   29 | 52000.00000 |       4 |
+|     66 | MR.Venu        |   35 | 78000.00000 |       3 |
+|     67 | MR.Wasim       |   28 | 51000.00000 |       2 |
+|     68 | MR.Xavier      |   32 | 66000.00000 |       3 |
+|     70 | MR.Zubin       |   33 | 70000.00000 |       2 |
+|     71 | MR.Abhi        |   27 | 48000.00000 |       4 |
+|     72 | MR.Bharath     |   31 | 62000.00000 |       2 |
+|     73 | MR.Charan      |   29 | 56000.00000 |       3 |
+|     74 | MR.Devi        |   26 | 43000.00000 |       1 |
+|     75 | MR.Eswar       |   37 | 84000.00000 |       3 |
+|     76 | MR.Fathima     |   28 | 50000.00000 |       4 |
+|     77 | MR.Ganesh      |   30 | 59000.00000 |       2 |
+|     78 | MR.Hari        |   34 | 73000.00000 |       3 |
+|     79 | MR.Indu        |   25 | 41000.00000 |       1 |
+|     80 | MR.Jagan       |   32 | 65000.00000 |       2 |
+|     81 | MR.Keerthi     |   27 | 47000.00000 |       4 |
+|     82 | MR.Lokesh      |   36 | 88000.00000 |       3 |
+|     83 | MR.Madhu       |   29 | 53000.00000 |       2 |
+|     84 | MR.Naveen      |   31 | 61000.00000 |       2 |
+|     86 | MR.Prakash     |   38 | 92000.00000 |       3 |
+|     87 | MR.Queen       |   26 | 45000.00000 |       4 |
+|     88 | MR.Raghu       |   30 | 58000.00000 |       2 |
+|     89 | MR.Shalini     |   28 | 51000.00000 |       1 |
+|     90 | MR.Tanmay      |   35 | 77000.00000 |       3 |
+|     91 | MR.Uday        |   27 | 46000.00000 |       4 |
+|     92 | MR.Vaishnavi   |   33 | 69000.00000 |       2 |
+|     93 | MR.Waseem      |   29 | 55000.00000 |       2 |
+|     94 | MR.Xena        |   25 | 42000.00000 |       1 |
+|     95 | MR.Yash        |   34 | 74000.00000 |       3 |
+|     96 | MR.Zara        |   28 | 50000.00000 |       4 |
+|     97 | MR.Akhil       |   31 | 63000.00000 |       2 |
+|     98 | MR.Bindu       |   26 | 44000.00000 |       1 |
+|     99 | MR.Chetan      |   37 | 86000.00000 |       3 |
+|    100 | MR.Dhruv       |   29 | 54000.00000 |       2 |
+|    102 | MR.Faizal      |   32 | 67000.00000 |       2 |
+|    103 | MR.Gowri       |   27 | 47000.00000 |       1 |
+|    104 | MR.Hemant      |   36 | 89000.00000 |       3 |
+|    105 | MR.Irene       |   30 | 60000.00000 |       4 |
+|    106 | MR.Joseph      |   28 | 52000.00000 |       2 |
+|    107 | MR.Kishore     |   35 | 76000.00000 |       3 |
+|    108 | MR.Latha       |   25 | 41000.00000 |       1 |
+|    109 | MR.Mithun      |   33 | 68000.00000 |       2 |
+|    110 | MR.Niharika    |   29 | 55000.00000 |       4 |
+|    111 | MR.Pranav      |   31 | 62000.00000 |       2 |
+|    112 | MR.Ritika      |   26 | 43000.00000 |       1 |
+|    113 | MR.Sathish     |   38 | 93000.00000 |       3 |
+|    114 | MR.Trisha      |   27 | 48000.00000 |       4 |
+|    115 | MR.Umesh       |   34 | 72000.00000 |       3 |
+|    116 | MR.Vishal      |   30 | 59000.00000 |       2 |
+|    117 | MR.William     |   28 | 51000.00000 |       2 |
+|    118 | MR.Yogesh      |   32 | 66000.00000 |       3 |
+|    120 | MR.Aarav       |   29 | 56000.00000 |       2 |
+|    121 | MR.Bhavya      |   27 | 47000.00000 |       4 |
+|    122 | MR.Cyril       |   35 | 78000.00000 |       3 |
+|    123 | MR.Dharani     |   26 | 44000.00000 |       1 |
+|    124 | MR.Eshwar      |   31 | 61000.00000 |       2 |
+|    125 | MR.Fiona       |   28 | 50000.00000 |       4 |
++--------+----------------+------+-------------+---------+
+117 rows in set (0.00 sec)
+
+mysql> SELECT * FROM company_db2 WHERE salary <80000 ;
++--------+----------------+------+-------------+---------+
+| emp_id | emp_name       | age  | salary      | dept_id |
++--------+----------------+------+-------------+---------+
+|      1 | MR.Rahul kUMAR |   25 | 40000.23400 |       2 |
+|      2 | MR.Sneha       |   30 | 55000.78900 |       3 |
+|      3 | MR.Arjun       |   28 | 60000.56600 |       3 |
+|      4 | MR.Meena       |   35 | 75000.37800 |       2 |
+|      5 | MR.Kiran       |   26 | 45000.89000 |       4 |
+|      6 | MR.Anjali      |   29 | 50000.89000 |       2 |
+|      8 | MR.Priya       |   27 | 47000.00000 |       1 |
+|      9 | MR.Rohit       |   31 | 62000.00000 |       2 |
+|     10 | MR.Neha        |   24 | 39000.00000 |       4 |
+|     12 | MR.Divya       |   29 | 52000.00000 |       2 |
+|     14 | MR.Pooja       |   26 | 43000.00000 |       1 |
+|     15 | MR.Nikhil      |   33 | 68000.00000 |       2 |
+|     16 | MR.Kavya       |   28 | 51000.00000 |       4 |
+|     17 | MR.Manoj       |   37 | 78000.00000 |       3 |
+|     18 | MR.Deepika     |   25 | 41000.00000 |       1 |
+|     19 | MR.Varun       |   30 | 59000.00000 |       2 |
+|     20 | MR.Lakshmi     |   34 | 72000.00000 |       4 |
+|     21 | MR.Tarun       |   27 | 46000.00000 |       1 |
+|     22 | MR.Harsha      |   32 | 64000.00000 |       2 |
+|     23 | MR.Rahul       |   25 | 40000.00000 |       2 |
+|     24 | MR.Sneha       |   30 | 55000.00000 |       1 |
+|     25 | MR.Arjun       |   28 | 60000.00000 |       2 |
+|     26 | MR.Meena       |   35 | 75000.00000 |       3 |
+|     27 | MR.Kiran       |   26 | 45000.00000 |       4 |
+|     28 | MR.Anjali      |   29 | 50000.00000 |       2 |
+|     30 | MR.Priya       |   27 | 47000.00000 |       1 |
+|     31 | MR.Rohit       |   31 | 62000.00000 |       2 |
+|     32 | MR.Neha        |   24 | 39000.00000 |       4 |
+|     34 | MR.Divya       |   29 | 52000.00000 |       2 |
+|     36 | MR.Pooja       |   26 | 43000.00000 |       1 |
+|     37 | MR.Nikhil      |   33 | 68000.00000 |       2 |
+|     38 | MR.Kavya       |   28 | 51000.00000 |       4 |
+|     39 | MR.Manoj       |   37 | 78000.00000 |       3 |
+|     40 | MR.Deepika     |   25 | 41000.00000 |       1 |
+|     41 | MR.Varun       |   30 | 59000.00000 |       2 |
+|     42 | MR.Lakshmi     |   34 | 72000.00000 |       4 |
+|     43 | MR.Tarun       |   27 | 46000.00000 |       1 |
+|     44 | MR.Harsha      |   32 | 64000.00000 |       2 |
+|     45 | MR.Ajay        |   29 | 53000.00000 |       3 |
+|     46 | MR.Bhavana     |   26 | 44000.00000 |       4 |
+|     47 | MR.Chandu      |   31 | 61000.00000 |       2 |
+|     49 | MR.Esha        |   24 | 37000.00000 |       1 |
+|     50 | MR.Farhan      |   35 | 76000.00000 |       2 |
+|     51 | MR.Gopal       |   28 | 50000.00000 |       4 |
+|     52 | MR.Hema        |   30 | 58000.00000 |       1 |
+|     53 | MR.Ishaan      |   27 | 47000.00000 |       2 |
+|     54 | MR.Jyothi      |   33 | 69000.00000 |       3 |
+|     55 | MR.Karthik     |   29 | 54000.00000 |       2 |
+|     56 | MR.Lavanya     |   25 | 42000.00000 |       4 |
+|     58 | MR.Nandini     |   28 | 49000.00000 |       1 |
+|     59 | MR.Omkar       |   31 | 63000.00000 |       2 |
+|     60 | MR.Pavan       |   34 | 71000.00000 |       3 |
+|     61 | MR.Qadir       |   27 | 46000.00000 |       4 |
+|     63 | MR.Sanjana     |   26 | 45000.00000 |       1 |
+|     64 | MR.Teja        |   30 | 60000.00000 |       2 |
+|     65 | MR.Usha        |   29 | 52000.00000 |       4 |
+|     66 | MR.Venu        |   35 | 78000.00000 |       3 |
+|     67 | MR.Wasim       |   28 | 51000.00000 |       2 |
+|     68 | MR.Xavier      |   32 | 66000.00000 |       3 |
+|     69 | MR.Yamini      |   24 | 40000.00000 |       1 |
+|     70 | MR.Zubin       |   33 | 70000.00000 |       2 |
+|     71 | MR.Abhi        |   27 | 48000.00000 |       4 |
+|     72 | MR.Bharath     |   31 | 62000.00000 |       2 |
+|     73 | MR.Charan      |   29 | 56000.00000 |       3 |
+|     74 | MR.Devi        |   26 | 43000.00000 |       1 |
+|     76 | MR.Fathima     |   28 | 50000.00000 |       4 |
+|     77 | MR.Ganesh      |   30 | 59000.00000 |       2 |
+|     78 | MR.Hari        |   34 | 73000.00000 |       3 |
+|     79 | MR.Indu        |   25 | 41000.00000 |       1 |
+|     80 | MR.Jagan       |   32 | 65000.00000 |       2 |
+|     81 | MR.Keerthi     |   27 | 47000.00000 |       4 |
+|     83 | MR.Madhu       |   29 | 53000.00000 |       2 |
+|     84 | MR.Naveen      |   31 | 61000.00000 |       2 |
+|     85 | MR.Oviya       |   24 | 39000.00000 |       1 |
+|     87 | MR.Queen       |   26 | 45000.00000 |       4 |
+|     88 | MR.Raghu       |   30 | 58000.00000 |       2 |
+|     89 | MR.Shalini     |   28 | 51000.00000 |       1 |
+|     90 | MR.Tanmay      |   35 | 77000.00000 |       3 |
+|     91 | MR.Uday        |   27 | 46000.00000 |       4 |
+|     92 | MR.Vaishnavi   |   33 | 69000.00000 |       2 |
+|     93 | MR.Waseem      |   29 | 55000.00000 |       2 |
+|     94 | MR.Xena        |   25 | 42000.00000 |       1 |
+|     95 | MR.Yash        |   34 | 74000.00000 |       3 |
+|     96 | MR.Zara        |   28 | 50000.00000 |       4 |
+|     97 | MR.Akhil       |   31 | 63000.00000 |       2 |
+|     98 | MR.Bindu       |   26 | 44000.00000 |       1 |
+|    100 | MR.Dhruv       |   29 | 54000.00000 |       2 |
+|    101 | MR.Eileen      |   24 | 38000.00000 |       4 |
+|    102 | MR.Faizal      |   32 | 67000.00000 |       2 |
+|    103 | MR.Gowri       |   27 | 47000.00000 |       1 |
+|    105 | MR.Irene       |   30 | 60000.00000 |       4 |
+|    106 | MR.Joseph      |   28 | 52000.00000 |       2 |
+|    107 | MR.Kishore     |   35 | 76000.00000 |       3 |
+|    108 | MR.Latha       |   25 | 41000.00000 |       1 |
+|    109 | MR.Mithun      |   33 | 68000.00000 |       2 |
+|    110 | MR.Niharika    |   29 | 55000.00000 |       4 |
+|    111 | MR.Pranav      |   31 | 62000.00000 |       2 |
+|    112 | MR.Ritika      |   26 | 43000.00000 |       1 |
+|    114 | MR.Trisha      |   27 | 48000.00000 |       4 |
+|    115 | MR.Umesh       |   34 | 72000.00000 |       3 |
+|    116 | MR.Vishal      |   30 | 59000.00000 |       2 |
+|    117 | MR.William     |   28 | 51000.00000 |       2 |
+|    118 | MR.Yogesh      |   32 | 66000.00000 |       3 |
+|    119 | MR.Zeenat      |   24 | 40000.00000 |       1 |
+|    120 | MR.Aarav       |   29 | 56000.00000 |       2 |
+|    121 | MR.Bhavya      |   27 | 47000.00000 |       4 |
+|    122 | MR.Cyril       |   35 | 78000.00000 |       3 |
+|    123 | MR.Dharani     |   26 | 44000.00000 |       1 |
+|    124 | MR.Eshwar      |   31 | 61000.00000 |       2 |
+|    125 | MR.Fiona       |   28 | 50000.00000 |       4 |
++--------+----------------+------+-------------+---------+
+110 rows in set (0.00 sec)
+
+mysql> SELECT MAX(salary);
+ERROR 1054 (42S22): Unknown column 'salary' in 'field list'
+mysql> SELECT MAX(salary) FROM company_db2;
++-------------+
+| MAX(salary) |
++-------------+
+| 95000.00000 |
++-------------+
+1 row in set (0.00 sec)
+
+mysql> SELECT MIN(salary) FROM company_db2;
++-------------+
+| MIN(salary) |
++-------------+
+| 37000.00000 |
++-------------+
+1 row in set (0.00 sec)
+
+mysql> SELECT * FROM company_db2 WHERE salary > 90000 ;
++--------+------------+------+-------------+---------+
+| emp_id | emp_name   | age  | salary      | dept_id |
++--------+------------+------+-------------+---------+
+|     13 | MR.Suresh  |   40 | 95000.00000 |       3 |
+|     35 | MR.Suresh  |   40 | 95000.00000 |       3 |
+|     62 | MR.Ramesh  |   39 | 91000.00000 |       3 |
+|     86 | MR.Prakash |   38 | 92000.00000 |       3 |
+|    113 | MR.Sathish |   38 | 93000.00000 |       3 |
++--------+------------+------+-------------+---------+
+5 rows in set (0.00 sec)
+
+mysql> SELECT * FROM company_db2 WHERE dept_id IN (1,2) ;
++--------+----------------+------+-------------+---------+
+| emp_id | emp_name       | age  | salary      | dept_id |
++--------+----------------+------+-------------+---------+
+|      1 | MR.Rahul kUMAR |   25 | 40000.23400 |       2 |
+|      4 | MR.Meena       |   35 | 75000.37800 |       2 |
+|      6 | MR.Anjali      |   29 | 50000.89000 |       2 |
+|      8 | MR.Priya       |   27 | 47000.00000 |       1 |
+|      9 | MR.Rohit       |   31 | 62000.00000 |       2 |
+|     12 | MR.Divya       |   29 | 52000.00000 |       2 |
+|     14 | MR.Pooja       |   26 | 43000.00000 |       1 |
+|     15 | MR.Nikhil      |   33 | 68000.00000 |       2 |
+|     18 | MR.Deepika     |   25 | 41000.00000 |       1 |
+|     19 | MR.Varun       |   30 | 59000.00000 |       2 |
+|     21 | MR.Tarun       |   27 | 46000.00000 |       1 |
+|     22 | MR.Harsha      |   32 | 64000.00000 |       2 |
+|     23 | MR.Rahul       |   25 | 40000.00000 |       2 |
+|     24 | MR.Sneha       |   30 | 55000.00000 |       1 |
+|     25 | MR.Arjun       |   28 | 60000.00000 |       2 |
+|     28 | MR.Anjali      |   29 | 50000.00000 |       2 |
+|     30 | MR.Priya       |   27 | 47000.00000 |       1 |
+|     31 | MR.Rohit       |   31 | 62000.00000 |       2 |
+|     34 | MR.Divya       |   29 | 52000.00000 |       2 |
+|     36 | MR.Pooja       |   26 | 43000.00000 |       1 |
+|     37 | MR.Nikhil      |   33 | 68000.00000 |       2 |
+|     40 | MR.Deepika     |   25 | 41000.00000 |       1 |
+|     41 | MR.Varun       |   30 | 59000.00000 |       2 |
+|     43 | MR.Tarun       |   27 | 46000.00000 |       1 |
+|     44 | MR.Harsha      |   32 | 64000.00000 |       2 |
+|     47 | MR.Chandu      |   31 | 61000.00000 |       2 |
+|     49 | MR.Esha        |   24 | 37000.00000 |       1 |
+|     50 | MR.Farhan      |   35 | 76000.00000 |       2 |
+|     52 | MR.Hema        |   30 | 58000.00000 |       1 |
+|     53 | MR.Ishaan      |   27 | 47000.00000 |       2 |
+|     55 | MR.Karthik     |   29 | 54000.00000 |       2 |
+|     58 | MR.Nandini     |   28 | 49000.00000 |       1 |
+|     59 | MR.Omkar       |   31 | 63000.00000 |       2 |
+|     63 | MR.Sanjana     |   26 | 45000.00000 |       1 |
+|     64 | MR.Teja        |   30 | 60000.00000 |       2 |
+|     67 | MR.Wasim       |   28 | 51000.00000 |       2 |
+|     69 | MR.Yamini      |   24 | 40000.00000 |       1 |
+|     70 | MR.Zubin       |   33 | 70000.00000 |       2 |
+|     72 | MR.Bharath     |   31 | 62000.00000 |       2 |
+|     74 | MR.Devi        |   26 | 43000.00000 |       1 |
+|     77 | MR.Ganesh      |   30 | 59000.00000 |       2 |
+|     79 | MR.Indu        |   25 | 41000.00000 |       1 |
+|     80 | MR.Jagan       |   32 | 65000.00000 |       2 |
+|     83 | MR.Madhu       |   29 | 53000.00000 |       2 |
+|     84 | MR.Naveen      |   31 | 61000.00000 |       2 |
+|     85 | MR.Oviya       |   24 | 39000.00000 |       1 |
+|     88 | MR.Raghu       |   30 | 58000.00000 |       2 |
+|     89 | MR.Shalini     |   28 | 51000.00000 |       1 |
+|     92 | MR.Vaishnavi   |   33 | 69000.00000 |       2 |
+|     93 | MR.Waseem      |   29 | 55000.00000 |       2 |
+|     94 | MR.Xena        |   25 | 42000.00000 |       1 |
+|     97 | MR.Akhil       |   31 | 63000.00000 |       2 |
+|     98 | MR.Bindu       |   26 | 44000.00000 |       1 |
+|    100 | MR.Dhruv       |   29 | 54000.00000 |       2 |
+|    102 | MR.Faizal      |   32 | 67000.00000 |       2 |
+|    103 | MR.Gowri       |   27 | 47000.00000 |       1 |
+|    106 | MR.Joseph      |   28 | 52000.00000 |       2 |
+|    108 | MR.Latha       |   25 | 41000.00000 |       1 |
+|    109 | MR.Mithun      |   33 | 68000.00000 |       2 |
+|    111 | MR.Pranav      |   31 | 62000.00000 |       2 |
+|    112 | MR.Ritika      |   26 | 43000.00000 |       1 |
+|    116 | MR.Vishal      |   30 | 59000.00000 |       2 |
+|    117 | MR.William     |   28 | 51000.00000 |       2 |
+|    119 | MR.Zeenat      |   24 | 40000.00000 |       1 |
+|    120 | MR.Aarav       |   29 | 56000.00000 |       2 |
+|    123 | MR.Dharani     |   26 | 44000.00000 |       1 |
+|    124 | MR.Eshwar      |   31 | 61000.00000 |       2 |
++--------+----------------+------+-------------+---------+
+67 rows in set (0.00 sec)
+
+mysql>
